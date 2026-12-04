@@ -19,7 +19,8 @@ Archival companion repository for the manuscript:
 ## Large External Data & Checkpoints
 
 - Raw Puffer telemetry is publicly archived at `gs://puffer-data-release`.
-- Trained 5-seed checkpoints (30 `.pt` files) and per-day `.npz` shards are archived externally and referenced via SHA-256 manifests in `reviews/FINAL_PRESUBMISSION_AUDIT.json`.
+- All 30 trained 5-seed `.pt` checkpoints (GCS & 30 TB Drive size, MD5, and server SHA-256) are cataloged in `reviews/ARCHIVE_AUTHOR_SIGNOFF.json`.
+- All 43 per-(track, day) `.npz`/`.json` shards (28 `paper4_supp_v2` + 15 retrospectively audited earlier-format shards; 86 GCS objects with generations and SHA-256) are cataloged in `reviews/FINAL_PRESUBMISSION_AUDIT.json`. Any future offline reuse of the 15 earlier-format shards should pre-verify SHA-256/object generations against that manifest.
 
 ## Quick Verification
 
