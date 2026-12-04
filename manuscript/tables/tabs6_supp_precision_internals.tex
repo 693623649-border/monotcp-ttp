@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering
+\caption{Full 12-regime supplementary Holm summary ($B=10{,}000$, $m=300$) for internal structural ablations and secondary spline variant \texttt{MonoTCP-TTP (3b)} against primary \texttt{3a} (60 contrasts per metric; $+ / -$ counts denote Holm-significant favorable vs.\ unfavorable slices for \texttt{3a}).}
+\label{tab:supp_precision_internals}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llccccc@{}}
+\toprule
+Internal Comparator & Structural Role / Trade-off & CRPS Fav. & CRPS Sig. ($+ / -$) & $q_{95}$ Fav. & $q_{95}$ Sig. ($+ / -$) & Structural Audit \\
+\midrule
+Convex-ReLU-Mono & ReLU convexity collapse (12/12 worse CRPS) & 12/12 & 11 / 0 & 10/12 & 9 / 0 & 122 raw FSD \\
+Uncoupled-Quantile-Head & Independent quantile heads (tail collapse) & 12/12 & 12 / 0 & 12/12 & 12 / 0 & up to 4.58\% cross. \\
+No-MinRTT-Floor & Unclamped floor (7-yr shift failure) & 10/12 & 7 / 0 & 6/12 & 4 / 4 & 0.26\%--12.88\% floor \\
+No-Size-FSD & No $s$-FSD (R3-full cross-yr inversions) & 5/12 & 1 / 4 & 7/12 & 2 / 2 & up to 1.47\% FSD \\
+MonoTCP-TTP (3b) & Spline variant (near-parity, FP32 drift) & 6/12 & 4 / 3 & 4/12 & 1 / 7 & 83 FSD / 1 L3 \\
+\bottomrule
+\end{tabular}}
+\end{table}

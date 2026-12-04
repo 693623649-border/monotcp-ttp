@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+\centering
+\caption{Complete disclosure of all non-significant external contrasts in the supplementary precision replay ($B=10{,}000$, $m=300$, $p_{\mathrm{Holm}} > 0.05$; all located in the smaller 2019 \texttt{R2} cross-CC tracks with 624--661 ACKed sessions; $\Delta = \text{3a} - \text{comparator}$, negative favors \texttt{3a}).}
+\label{tab:supp_precision_exceptions}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{Panel A: Non-Significant External CRPS Contrasts (4 / 240; 236 / 240 Favorable Holm-Significant)}} \\
+Regime & External Baseline & Direction & Paired $\Delta$ (s) & 95\% Cluster CI (s) & $p_{\mathrm{raw}}$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+R2-bbr$\to$cubic & Xatu-TTFB-Style & Favorable & $-0.007159$ & $[-0.014863, +0.001830]$ & 0.0919 & 1.0000 \\
+R2-bbr$\to$cubic & LightGBM-Quantile & Favorable & $-0.004253$ & $[-0.010630, +0.003130]$ & 0.2287 & 1.0000 \\
+R2-cubic$\to$bbr & Xatu-TTFB-Style & Unfavorable & $+0.005844$ & $[-0.004726, +0.018964]$ & 0.3496 & 1.0000 \\
+R2-cubic$\to$bbr & LightGBM-Quantile & Favorable & $-0.016705$ & $[-0.027761, -0.003933]$ & 0.0080 & 0.1520 \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Panel B: Non-Significant External $q_{95}$ Pinball Contrasts (4 / 240; 240 / 240 Favorable, 236 / 240 Holm-Sig.)}} \\
+Regime & External Baseline & Direction & Paired $\Delta$ (s) & 95\% Cluster CI (s) & $p_{\mathrm{raw}}$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+R2-bbr$\to$cubic & Xatu-TTFB-Style & Favorable & $-0.001617$ & $[-0.002948, -0.000321]$ & 0.0164 & 0.2952 \\
+R2-cubic$\to$bbr & Fugu-21bin-MLP & Favorable & $-0.009787$ & $[-0.016355, -0.005929]$ & 0.0041 & 0.0902 \\
+R2-cubic$\to$bbr & Xatu-TTFB-Style & Favorable & $-0.000777$ & $[-0.003093, +0.001726]$ & 0.5187 & 1.0000 \\
+R2-cubic$\to$bbr & DeepLattice-BiMono-CDF & Favorable & $-0.043321$ & $[-0.072698, -0.024590]$ & 0.0031 & 0.0713 \\
+\bottomrule
+\end{tabular}}
+\end{table}

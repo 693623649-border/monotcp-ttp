@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.42em}
+\setlength{\parindent}{0pt}
+\emergencystretch=3.0em
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize \textit{Supplementary Material: MonoTCP-TTP v2}}
+\rhead{\footnotesize \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.0cm}\textbf{Supplementary Material: Physics-Structured Non-Convex Bi-Monotone Distributional Modeling of Chunk Transmission Times in Adaptive Video Streaming}}
+\author{[Author Names and Affiliations to be inserted by authors prior to submission]}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\section{Complete Proofs of Theorems 1--3}
+\label{sec:supp_proofs}
+
+\paragraph{Proof of Theorem 1 (Finite-Difference Weak Bi-Monotonicity, Strict Quantile Order, and Physical Floor).}
+Fix any pre-send context $h$ and candidate byte sizes $0 < s_1 \le s_2$. By construction, $\tilde{a}_\theta(h, s) \ge 0$, $b_{\theta,j}(h, s) \ge 0$, and $I_j(u) \ge 0$ for all $j \in \{1,\dots,K\}$ and $u \in (0,1)$, with $\epsilon_u > 0$.
+\begin{enumerate}
+  \item \emph{Physical floor:} Since $\tilde{a}_\theta(h,s) + \sum_{j=1}^K b_{\theta,j}(h,s) I_j(u) + \epsilon_u u \ge 0$, we immediately have $Q_\theta(u \mid h, s) \ge L(h) = \max(0, \mathrm{min\_rtt}(h))$ everywhere.
+  \item \emph{Strict finite-difference quantile order:} For any $0 < u_1 < u_2 < 1$, because each $I_j$ is non-decreasing ($I_j(u_2) - I_j(u_1) \ge 0$) and $b_{\theta,j}(h,s) \ge 0$:
+  \[
+    Q_\theta(u_2 \mid h, s) - Q_\theta(u_1 \mid h, s) = \sum_{j=1}^K b_{\theta,j}(h,s)\big(I_j(u_2)-I_j(u_1)\big) + \epsilon_u(u_2 - u_1) \ge \epsilon_u(u_2 - u_1) > 0.
+  \]
+  No differentiability of $I_j$ is invoked; the inequality holds across piecewise-linear knot points.
+  \item \emph{Weak FSD in byte size $s$:} Because $\tilde{a}_\theta(h, s_2) - \tilde{a}_\theta(h, s_1) \ge 0$, $b_{\theta,j}(h, s_2) - b_{\theta,j}(h, s_1) \ge 0$, and $I_j(u) \ge 0$:
+  \[
+    Q_\theta(u \mid h, s_2) - Q_\theta(u \mid h, s_1) = \big(\tilde{a}_\theta(h,s_2) - \tilde{a}_\theta(h,s_1)\big) + \sum_{j=1}^K \big(b_{\theta,j}(h,s_2) - b_{\theta,j}(h,s_1)\big) I_j(u) \ge 0.
+  \]
+  In \texttt{MonoTCP-TTP (3a)}, exact composition of non-negative weights ($\mathrm{softplus}(\cdot) \ge 0$) with non-decreasing reflected, bounded, and rectified CMNN activations over monotone $\tilde{s} = \log(1+s/s_0)$ ($s_0 = 5\times 10^5$\,B) guarantees the increment inequalities (with zero empirical FP32 violations across all 5 seeds and 12 regimes). In \texttt{MonoTCP-TTP (3b)}, degree-1 monotone piecewise-linear ramp bases over knots $\{0.0, 0.5, 1.0, 2.0, 3.0, 5.0\}$ combined with non-negative increments satisfy the same inequalities in exact real arithmetic (subject to the $83$ FP32 \texttt{einsum} reduction rounding inversions audited in Section~\ref{sec:supp_3b}).
+  \item \emph{Open differentiable regions:} Dividing finite differences by $(u_2-u_1)$ or $(s_2-s_1)$ and taking limits inside open differentiable regions $\mathcal{U}_{\mathrm{diff}}, \mathcal{S}_{\mathrm{diff}}(h)$ gives $\partial_u Q_\theta \ge \epsilon_u > 0$ and $\partial_s Q_\theta \ge 0$. If $\epsilon_u = 0$, strict positivity $\partial_u Q_\theta > 0$ requires $\sum_j b_{\theta,j}(h,s) I'_j(u) > 0$ everywhere on $\mathcal{U}_{\mathrm{diff}}$, because $b_{\theta,j}=0$ otherwise permits flat regions. \hfill $\square$
+\end{enumerate}
+
+\paragraph{Proof of Theorem 2 (Projections, Three-Form CRPS Equivalence, and $\Lambda_{\max}$ Transfer).}
+Let $\mathcal{H}$ be a real Hilbert space (either $L^2(du)$, $L^2(\mu\times du)$, or the difference space $L^2(\mu\times dt)$ of the affine Hilbert space $\mathcal{A}_{\mathrm{ref}}$) and $K \subset \mathcal{H}$ a non-empty closed convex subset.
+\begin{enumerate}
+  \item \emph{Non-emptiness and Pythagorean / Misspecified Decomposition:} For $K_{\mathrm{quant}}^{\mathrm{bi}}$, when $L \ge 0$ and $L \in L^2(\mu)$, the constant-in-$(u,s)$ reference $g_{\mathrm{ref}}(u\mid h,s) := L(h)$ lies in $K_{\mathrm{quant}}^{\mathrm{bi}} \neq \varnothing$. For $K_{\mathrm{cdf}}^{\mathrm{bi}} \subset \mathcal{A}_{\mathrm{ref}}$, setting $F_{\mathrm{ref}}(t\mid h,s) := \mathbf{1}\{t \ge L(h)\}$ satisfies right-continuity, valid limits, $s$-invariance across all active distinct-size pairs $E_{i,j}$, and $F_{\mathrm{ref}}(t)=0$ on $t < L(h)$, guaranteeing $F_{\mathrm{ref}} \in K_{\mathrm{cdf}}^{\mathrm{bi}} \neq \varnothing$. Let $p = P_K q$ be the unique metric projection of $q$ onto $K$, characterized by the variational inequality $\langle q - p, w - p \rangle \le 0$ for all $w \in K$.
+  For any target $z$, expanding $\|q - z\|^2 = \|q - p\|^2 + \|p - z\|^2 + 2\langle q - p, p - z\rangle$ yields:
+  \begin{itemize}
+    \item If $z \in K$, setting $w = z$ gives $\langle q - p, z - p \rangle \le 0$, hence $\|p - z\|^2 + \|q - p\|^2 \le \|q - z\|^2$.
+    \item If $z \notin K$, write $z - p = (P_K z - p) + (z - P_K z)$. Setting $w = P_K z \in K$ gives $\langle q - p, P_K z - p \rangle \le 0$, and Cauchy--Schwarz bounds $2\langle q - p, z - P_K z \rangle \le 2\|q - p\|\,d(z, K)$, yielding $\|p - z\|^2 + \|q - p\|^2 \le \|q - z\|^2 + 2\|q - p\|\,d(z, K)$.
+  \end{itemize}
+  \item \emph{Three-Form CRPS Equivalence:} For $d(t) = F(t) - F_z(t) \in L^2(\mu\times dt)$, expand $(F(t)-\mathbf{1}_{\tau\le t})^2 - (F_z(t)-\mathbf{1}_{\tau\le t})^2 = d(t)^2 + 2d(t)(F_z(t)-\mathbf{1}_{\tau\le t})$.
+  (i) Under $d \in L^2$ and $I_{\mathrm{cross}} < \infty$, Fubini's theorem permits exchanging $\mathbb{E}_\mu\mathbb{E}_{\tau\sim F_z}$ and $\int_{\mathbb{R}} dt$; since $\mathbb{E}_{\tau\sim F_z}[F_z(t) - \mathbf{1}_{\tau\le t}] = 0$ for every $t$, the cross term vanishes and the expectation equals $\|d\|_{L^2(\mu\times dt)}^2 = D_{\mathrm{CDF},\mu}^2(F, F_z)$.
+  (ii) By Tonelli's theorem, $\mathbb{E}_\mu\mathbb{E}_{\tau\sim F_z}[\mathrm{CRPS}(F_z,\tau)] = \mathbb{E}_\mu[\int F_z(1-F_z)\,dt] = C$. Because $\mathrm{CRPS}(F,\tau)$ differs from $\mathrm{CRPS}(F_z,\tau)$ in expectation by $D_{\mathrm{CDF},\mu}^2 < \infty$ whenever $C < \infty$ (since $I_{\mathrm{cross}} \le 2\|d\|\sqrt{C} < \infty$), $C < \infty$ is both necessary and sufficient under $d \in L^2$ for both global CRPS expectations to be finite.
+  (iii) Splitting the integral into $\mathrm{CRPS}(F,\tau) - \mathrm{CRPS}(F_z,\tau)$ inside the expectation additionally requires a.s.\ pointwise finiteness of both integrals to avoid $\infty - \infty$.
+  \item \emph{Finite $\Lambda_{\max}$ Transfer Bound:} Under shared $P(\tau\mid h,s)$, $\mu_{\mathrm{te}} \ll \mu_{\mathrm{tr}}$, and $\Lambda_{\max} = \operatorname*{ess\,sup}_{\mu_{\mathrm{tr}}} d\mu_{\mathrm{te}}/d\mu_{\mathrm{tr}} < \infty$, non-negativity of the pointwise squared/$D_{\mathrm{CDF}}^2$ loss $r(h,s) \ge 0$ gives $R_{\mathrm{te}}(p) = \int r_p\,d\mu_{\mathrm{te}} = \int r_p \,(d\mu_{\mathrm{te}}/d\mu_{\mathrm{tr}})\,d\mu_{\mathrm{tr}} \le \Lambda_{\max} R_{\mathrm{tr}}(p)$, after which substituting the feasible or misspecified projection decomposition from Part~1 above on the training measure yields both transfer bounds. \hfill $\square$
+\end{enumerate}
+
+\paragraph{Proof of Theorem 3 (Common-Deadline Timeout Monotonicity and Risk-Gated MPC).}
+Let $U \sim \mathrm{Unif}(0,1)$ and fix candidate-invariant $h$ and common deadline $b > 0$. By weak $s$-FSD, $s_1 \le s_2 \implies Q_\theta(U\mid h,s_1) \le Q_\theta(U\mid h,s_2)$ pointwise in $U$. Therefore $\{U : Q_\theta(U\mid h,s_1) > b\} \subseteq \{U : Q_\theta(U\mid h,s_2) > b\}$, so $P_\theta(\tau > b \mid h, s_1) \le P_\theta(\tau > b \mid h, s_2)$. Consequently, for every strictly byte-ordered candidate pair $(m_1, m_2) \in \mathcal{P}_{\mathrm{byte}}(h)$ ($s_{m_1} < s_{m_2}$), predicted timeout probability cannot strictly decrease, ensuring zero Bitrate-Safety Paradoxes and downward-closed byte admissibility $\mathcal{A}_{\mathrm{adm}}(h; b, \alpha_{\mathrm{stall}})$. \hfill $\square$
+
+\section{Complete 53-Day Puffer Corpus Audit}
+\label{sec:supp_audit}
+
+Table~\ref{tab:supp_audit} provides the full era-by-era breakdown of the 53-day Puffer audit streamed directly from \texttt{gs://puffer-data-release}.
+
+\input{tables/tabs1_audit.tex}
+
+\section{Per-Day L2 Commit-Exact 1-Step IPS Diagnostics}
+\label{sec:supp_l2}
+
+Table~\ref{tab:supp_l2_daily} reports daily diagnostics and SNIPS stall estimates across all 7 randomized \texttt{epsilon\_\allowbreak greedy\_\allowbreak bba} evaluation days. Across $5{,}245{,}896$ non-exploration sends, exact timestamp-seeded policy reconstruction verifies $0$ action mismatches.
+
+\input{tables/tabs2_l2_daily.tex}
+
+\section{Exact Per-Slice Raw FSD Breakdown for \texttt{MonoTCP-TTP (3b)}}
+\label{sec:supp_3b}
+
+To ensure full transparency between primary \texttt{MonoTCP-TTP (3a)} and secondary \texttt{MonoTCP-TTP (3b)}, Table~\ref{tab:supp_3b_fsd} enumerates every slice$\times$seed cell in which \texttt{3b} exhibited a non-zero raw size-order FSD inversion count. All other regime$\times$seed entries for \texttt{3b}, and all $60/60$ regime$\times$seed entries for \texttt{3a}, had strictly $0$ raw FSD inversions.
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete enumeration of non-zero raw size-order FSD inversions for \texttt{MonoTCP-TTP (3b)} across all 12 overlapping regime slices $\times 5$ seeds (total sum: $83$ raw inversions; \texttt{3a} sum: strictly $0$). In L3 simulated replay, \texttt{3b} additionally logged $1$ raw Bitrate-Safety Paradox on \texttt{R1} seed 44 ($1 / 682{,}227{,}675$ eligible byte pairs), whereas \texttt{3a} logged strictly $0$.}
+\label{tab:supp_3b_fsd}
+\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Regime Slice & Seed 42 & Seed 43 & Seed 44 & Seed 45 & Seed 46 & Row Sum \\
+\midrule
+\texttt{R2-cubic$\to$bbr} & 0 & 0 & 0 & 0 & 3 & 3 \\
+\texttt{R3-full/2026} & 49 & 3 & 0 & 1 & 0 & 53 \\
+\texttt{R4/R3-full/2026} (subset of \texttt{R3-full/2026}) & 12 & 0 & 0 & 0 & 0 & 12 \\
+\texttt{R3-shared-sensitivity} & 0 & 12 & 0 & 2 & 1 & 15 \\
+\midrule
+\textbf{Sum across overlapping slice$\times$seed entries} & \textbf{61} & \textbf{15} & \textbf{0} & \textbf{3} & \textbf{4} & \textbf{83} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Completed Supplementary Precision Replay and Generalized-Inverse Tie Specification}
+\label{sec:supp_precision}
+
+\paragraph{Unified Discrete Generalized Inverse and Real-Data Scope.}
+In step-CDF projections (\texttt{Ladder-Isotonic-Projection (CDF)}), exact probability ties can occur on jump boundaries (e.g., $F(t)=38/40=0.95$ across pooled rungs), where a 1-ULP floating-point difference between Python \texttt{isotonic\_regression} and C/CUDA PAVA previously caused right-continuous \texttt{np.interp} and native \texttt{upper\_bound} to select opposite sides of the jump for $q_{95}$ pinball loss (while keeping CRPS bit-identical). To eliminate all cross-implementation ambiguity, both Python (\texttt{generalized\_\allowbreak inverse\_\allowbreak interp}) and native C/CUDA (\texttt{generalized\_\allowbreak inverse\_\allowbreak exact}) lock the identical canonical rule with declared tie tolerance $\varepsilon_{\mathrm{tie}} = 10^{-12}$:
+\[
+  Q(u) \;=\;
+  \begin{cases}
+    \inf\{t : F(t) > 0\}, & u \le \varepsilon_{\mathrm{tie}} \quad (\text{essential infimum}),\\
+    \inf\{t : F(t) \ge u - \varepsilon_{\mathrm{tie}}\}, & u > \varepsilon_{\mathrm{tie}} \quad (\text{left-continuous generalized inverse}).
+  \end{cases}
+\]
+Crucially, this tie boundary affects \emph{solely} the post-hoc \texttt{Ladder-Isotonic-Projection (CDF)} comparator on discrete CDF jump plateaus; it does \emph{not} affect \texttt{MonoTCP-TTP (3a)}, \texttt{MonoTCP-TTP (3b)}, any continuous piecewise-linear quantile model, the other 19 external baselines, or the 4 structural ablations, nor does it alter CRPS. Per strict pre-registration discipline, the frozen Stage 3 descriptive tables and the original pre-registered $B=2{,}000$, $m=300$ ($0/300$ Holm-significant, $p_{\mathrm{Holm}}\ge 0.149925$) record (\texttt{planning/PREREG.json}) are preserved untouched; the supplementary precision replay reported below (specified after observing the $B=2{,}000$ resolution floor and locked prior to replaying the 30 frozen checkpoints without retraining) executed exclusively under the unified canonical rule.
+
+\paragraph{Short Timing Pilot, Full 43/43 Track-Day Execution, Shard Provenance, and Reconciliation.}
+Across the parent non-slow blind tracks, the frozen Stage 3 evaluation receipt accounts for $170{,}960{,}242$ confirmed application-ACKed row-visits per seed ($854{,}801{,}210$ row-visits across 5 seeds, reflecting cross-track reuse across overlapping slices rather than independent samples), requiring $12.52$ NVIDIA A100 GPU hours for the original joint L1+L2+L3+latency pass. To achieve $B=10{,}000$ Holm-Bonferroni resolution over the unshrunk $m=300$ family without retraining, we executed \texttt{scripts/\allowbreak run\_\allowbreak supplementary\_\allowbreak precision.py} in three verified stages:
+\begin{enumerate}
+  \item \emph{Authorized A100 Short Timing Pilot (\texttt{R1 / 2025-06-10}):} A single representative blind day was materialized on free CPU via \texttt{--mode prepare\_\allowbreak day\_\allowbreak cache} ($1{,}604{,}456$ ACKed rows, $1{,}604{,}098$ complete-ladder rows, $150{,}837$ slow rows, $1{,}018$ sessions, $0$ post-target days and $1$ ladder day read) and executed on an NVIDIA A100-SXM4-80GB via \texttt{--mode benchmark\_\allowbreak day --prepared-\allowbreak day-\allowbreak cache}. Total allocation-to-release time was $441.14$\,s ($7.35$\,min $\le 20$\,min cap; $0$ raw days read on GPU), separating checkpoint restore ($15.97$\,s), cache load ($1.09$\,s), pure A100 inference compute ($64.09$\,s, $125{,}163$ row-visits/s), and offline CPU bootstrap ($4.35$\,s for $m=50, B=10{,}000$).
+  \item \emph{Full 43/43 Track-Day Sharded Replay, Shard Provenance, and Cross-Device Reconciliation:} Reusing the verified \texttt{R1 / 2025-06-10} shard and executing the remaining $42/43$ locked track-days via \texttt{--mode run\_\allowbreak shard} (with track-subset-invariant cross-day \texttt{CausalFeatures} across all 6 locked tracks) completed all $170{,}960{,}242$ single-seed ($854{,}801{,}210$ five-seed) parent ACKed rows and $169{,}296{,}591$ single-seed complete-ladder rows in $2{,}817.06$\,s ($0.78$\,GPU\,hr) of cumulative GPU inference wall-time across NVIDIA A100-SXM4-80GB (36 track-days) and NVIDIA RTX PRO 6000 Blackwell Server Edition (G4, 96\,GB, 7 \texttt{R3-shared-sensitivity} track-days). For exact archival transparency, $28/43$ shards were written under \texttt{paper4\_supp\_v2} metadata carrying native \texttt{npz\_sha256}, GCS object generation, and \texttt{code\_version}, whereas $15/43$ earlier-format archived shards (the \texttt{R1 / 2025-06-10} pilot plus the 14 January 2026 track-days in \texttt{R3-full} and \texttt{R3-shared-sensitivity}) lacked those three metadata fields at creation time; all $43/43$ shards ($86/86$ cloud objects) were retrospectively hashed, verified across all four indexed arrays (\texttt{sids}, \texttt{counts}, \texttt{crps}, \texttt{q95}), and cataloged with exact GCS object generations and SHA-256 digests in \texttt{reviews/\allowbreak FINAL\_\allowbreak PRESUBMISSION\_\allowbreak AUDIT.json} (confirming $0$ cross-era session overlap between $17{,}947$ pre-2026 and $21{,}880$ Jan-2026 ACKed sessions). Reconciling the G4 \texttt{R3-shared-sensitivity} shard against Stage 3 A100 \texttt{eval\_summary.json} verified exact session counts and pooled CRPS point estimates ($\max|\Delta| = 9.12\times 10^{-10}$ across all 50 \texttt{R3-shared-sensitivity} and \texttt{R4/R3-shared-sensitivity} contrasts, plus pooled non-projection $q_{95}$ $\max|\Delta|=1.12\times 10^{-8}$ across 46 contrasts; Stage 3 receipts do not establish per-session $q_{95}$ cross-device equality).
+  \item \emph{Pure-CPU Formal Resampling and Full 300/300 Reconciliation:} Executing \texttt{--mode resample\_\allowbreak from\_\allowbreak stats} with $B=10{,}000$ (\texttt{bootstrap\_seed=42}, $318.98$\,s CPU bootstrap wall-time, $323.90$\,s total) verified exact locked seeds $\{42,43,44,45,46\}$, all $43/43$ locked track-days, exact per-day frozen ACKed/slow counts, exact $300/300$ frozen 5-seed \texttt{observed\_rows} and \texttt{complete\_ladder\_rows} projection denominators, and exact $300/300$ Stage 3 pooled CRPS paired deltas (\texttt{--reference-\allowbreak eval-\allowbreak summary}) with \textbf{0 session mismatches} and \textbf{$\max|\Delta| = 3.14\times 10^{-8}$} (worst case: \texttt{R2-bbr$\to$cubic} vs.\ \texttt{AAR-Style Conditional Flow}, $-201.65722295$ vs.\ $-201.65722298$). Separate Holm-Bonferroni correction was applied per metric over the unshrunk $m=300$ family (minimum attainable $p_{\mathrm{Holm}} = 300/10{,}001 = 0.0300$).
+\end{enumerate}
+
+Tables~\ref{tab:supp_precision_regimes}--\ref{tab:supp_precision_internals} report the complete 12-regime summary, all $4+4$ non-significant external contrasts, and the internal ablation/\texttt{3b} Holm breakdown. Bit-exact Python-vs-C/CUDA tie parity, session-level paired CRPS/$q_{95}$ reconciliation across all 25 comparators (including both \texttt{PROJECTIONS}), target-day early-stop/cache parity, formal partial-cache/denominator rejection, track-subset-invariant cross-day \texttt{CausalFeatures}, fast prefix-assignment parity, and strict \texttt{code\_version}/SHA-256/four-array validation on resume and load are covered by our regression test suite ($27/27$ pytest passing; full-directory \texttt{ruff} clean).
+
+\input{tables/tabs4_supp_precision_regimes.tex}
+\input{tables/tabs5_supp_precision_exceptions.tex}
+\input{tables/tabs6_supp_precision_internals.tex}
+
+\end{document}

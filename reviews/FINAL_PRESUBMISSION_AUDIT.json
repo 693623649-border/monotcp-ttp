@@ -1,0 +1,876 @@
+{
+  "paper": "MonoTCP-TTP v2",
+  "requesting_session": "8cf40fe2-2610-4707-bb6c-851e979b4320",
+  "audit_time_utc": "2026-12-04T19:33:36.618412+00:00",
+  "ruling": "STATISTICAL RESULTS VERIFIED; MINOR REVISIONS BEFORE AUTHOR SIGN-OFF",
+  "paid_gpu_for_this_review": 0,
+  "independent_calculation": {
+    "description": "CPU only. Decoded counts, session IDs, delta CRPS and delta pinball-q95 arrays from all 43 archived shards; counted and merged by session within each contrast across days; validated frozen denominators and session counts against all five Stage 3 runs. Ran 10,000 seeded session-cluster draws and both full Holm families without importing project scoring or bootstrap routines.",
+    "outcome": {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "days": 43,
+      "rows": 170960242,
+      "complete": 169296591,
+      "contrasts": 300,
+      "checks_max_abs": {
+        "estimate": 0,
+        "ci": 0,
+        "praw": 0,
+        "holm": 0
+      },
+      "mismatches_over_1e-12": {
+        "estimate": 0,
+        "ci": 0,
+        "praw": 0,
+        "holm": 0
+      },
+      "stage3_crps_worst": [
+        [
+          "R2-bbr->cubic",
+          "AAR-Style Conditional Flow"
+        ],
+        3.136037207696063e-08
+      ],
+      "stage3_g4_crps_max": 9.115650456692492e-10,
+      "stage3_number_sessions_matches": 300,
+      "stage3_B": [
+        2000
+      ],
+      "stage3_holm_pass": 0,
+      "stage3_holm_floor": 0.14992503748125938,
+      "rawstats_legacy": [
+        [
+          "R1",
+          "2025-06-10"
+        ],
+        [
+          "R3-full",
+          "2026-01-01"
+        ],
+        [
+          "R3-full",
+          "2026-01-02"
+        ],
+        [
+          "R3-full",
+          "2026-01-03"
+        ],
+        [
+          "R3-full",
+          "2026-01-04"
+        ],
+        [
+          "R3-full",
+          "2026-01-05"
+        ],
+        [
+          "R3-full",
+          "2026-01-06"
+        ],
+        [
+          "R3-full",
+          "2026-01-07"
+        ],
+        [
+          "R3-shared-sensitivity",
+          "2026-01-01"
+        ],
+        [
+          "R3-shared-sensitivity",
+          "2026-01-02"
+        ],
+        [
+          "R3-shared-sensitivity",
+          "2026-01-03"
+        ],
+        [
+          "R3-shared-sensitivity",
+          "2026-01-04"
+        ],
+        [
+          "R3-shared-sensitivity",
+          "2026-01-05"
+        ],
+        [
+          "R3-shared-sensitivity",
+          "2026-01-06"
+        ],
+        [
+          "R3-shared-sensitivity",
+          "2026-01-07"
+        ]
+      ],
+      "counts": {
+        "CRPS|all|True|True": 271,
+        "CRPS|external|True|True": 236,
+        "CRPS|all|False|True": 7,
+        "CRPS|all|True|False": 13,
+        "CRPS|all|False|False": 9,
+        "CRPS|external|True|False": 3,
+        "CRPS|external|False|False": 1,
+        "pinball_q95|all|True|True": 264,
+        "pinball_q95|external|True|True": 236,
+        "pinball_q95|all|False|True": 13,
+        "pinball_q95|all|True|False": 15,
+        "pinball_q95|external|True|False": 4,
+        "pinball_q95|all|False|False": 8
+      },
+      "exceptions": {
+        "CRPS": [
+          [
+            "R2-cubic->bbr",
+            "LightGBM-Quantile"
+          ],
+          [
+            "R2-bbr->cubic",
+            "Xatu-TTFB-Style"
+          ],
+          [
+            "R2-bbr->cubic",
+            "LightGBM-Quantile"
+          ],
+          [
+            "R2-cubic->bbr",
+            "Xatu-TTFB-Style"
+          ]
+        ],
+        "pinball_q95": [
+          [
+            "R2-cubic->bbr",
+            "DeepLattice-BiMono-CDF"
+          ],
+          [
+            "R2-cubic->bbr",
+            "Fugu-21bin-MLP"
+          ],
+          [
+            "R2-bbr->cubic",
+            "Xatu-TTFB-Style"
+          ],
+          [
+            "R2-cubic->bbr",
+            "Xatu-TTFB-Style"
+          ]
+        ]
+      },
+      "cpu_elapsed_seconds": 200.24
+    },
+    "additional_refs": {
+      "Stage3_276_nonprojection_pinball_q95_max_absolute_pooled_difference": 1.8481750885257497e-07,
+      "G4_46_nonprojection_pinball_q95_max_absolute_pooled_difference": 1.1220343765216967e-08,
+      "Stage3_reference_for_50_G4_contrasts": "pooled CRPS estimates and number of sessions; no full cross-device per-session q95 equality established",
+      "acked_sessions_before_Jan2026": 17947,
+      "acked_sessions_in_Jan2026": 21880,
+      "cross_era_acked_session_intersection": 0,
+      "jan_per_day_acked_session_sets_equal_across_all_three_Jan_tracks": true
+    }
+  },
+  "hot_bucket": "gs://papers-primary-paper0528kazusa/papers/paper4-monotcp-ttp/supplementary_session_stats/",
+  "hot_objects": "All 86 cloud MD5s and sizes equal CPU files; every JSON read at listed GCS generation and matched by SHA-256; every local NPZ hashed, opened and all indexed arrays verified. Hashes below for legacy files are retrospective.",
+  "archive": {
+    "summary_sha256": "3b62abf72ad6118314b9c3be2e2d486038f481e4e87fdc96f0b5ff8e035c8fd1",
+    "summary_generation": "1796411085931748",
+    "verified": [
+      {
+        "file": "R1__2025-06-10.npz",
+        "track": "R1",
+        "day": "2025-06-10",
+        "created": "2026-12-04T13:23:33.441Z",
+        "npz_generation": "1796390613399834",
+        "meta_generation": "1796390613388693",
+        "npz_sha256": "ce1d517783d1c05109df24faade2a9954d4ec45e00e308c1efebe8680bb02b6e",
+        "generation_in_meta": null,
+        "code_version": null,
+        "sha_in_meta": null,
+        "hash_agrees": null,
+        "generation_agrees": null
+      },
+      {
+        "file": "R1__2025-06-11.npz",
+        "track": "R1",
+        "day": "2025-06-11",
+        "created": "2026-12-04T18:20:06.017Z",
+        "npz_generation": "1796408406005002",
+        "meta_generation": "1796408408615425",
+        "npz_sha256": "637008bcee786006d362398f5fd3a69b07371162f10fa19649d425ae4caa360d",
+        "generation_in_meta": "1796408406005002",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "637008bcee786006d362398f5fd3a69b07371162f10fa19649d425ae4caa360d",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R1__2025-06-12.npz",
+        "track": "R1",
+        "day": "2025-06-12",
+        "created": "2026-12-04T18:22:22.240Z",
+        "npz_generation": "1796408542225329",
+        "meta_generation": "1796408543894953",
+        "npz_sha256": "57265fecd275477b4bb2cdb3d7d04b6785ddaa1640e6012566c24773f86f05bf",
+        "generation_in_meta": "1796408542225329",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "57265fecd275477b4bb2cdb3d7d04b6785ddaa1640e6012566c24773f86f05bf",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R1__2025-06-13.npz",
+        "track": "R1",
+        "day": "2025-06-13",
+        "created": "2026-12-04T18:24:54.422Z",
+        "npz_generation": "1796408694416743",
+        "meta_generation": "1796408696037704",
+        "npz_sha256": "8da72f9139c878dd721718268fafb8e0847f727a6cf73f0ab6421b2a4db66813",
+        "generation_in_meta": "1796408694416743",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "8da72f9139c878dd721718268fafb8e0847f727a6cf73f0ab6421b2a4db66813",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R1__2025-06-14.npz",
+        "track": "R1",
+        "day": "2025-06-14",
+        "created": "2026-12-04T18:27:51.760Z",
+        "npz_generation": "1796408871751251",
+        "meta_generation": "1796408873406538",
+        "npz_sha256": "f19b8dcaefc9e760fb978dd88fbe4f675e6869f70b333f7bcb00ad220328aabd",
+        "generation_in_meta": "1796408871751251",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "f19b8dcaefc9e760fb978dd88fbe4f675e6869f70b333f7bcb00ad220328aabd",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R1__2025-06-15.npz",
+        "track": "R1",
+        "day": "2025-06-15",
+        "created": "2026-12-04T18:31:11.039Z",
+        "npz_generation": "1796409071031272",
+        "meta_generation": "1796409072778382",
+        "npz_sha256": "b86739aceaa896effcd942a924512b67e0cc91303b028843a77c10bffe4fa100",
+        "generation_in_meta": "1796409071031272",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "b86739aceaa896effcd942a924512b67e0cc91303b028843a77c10bffe4fa100",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R1__2025-06-16.npz",
+        "track": "R1",
+        "day": "2025-06-16",
+        "created": "2026-12-04T18:32:27.530Z",
+        "npz_generation": "1796409147520818",
+        "meta_generation": "1796409149189138",
+        "npz_sha256": "32f846123da288c921a8654f7b35d6ba0466e8a5c7795d8d2053be4e6c990f17",
+        "generation_in_meta": "1796409147520818",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "32f846123da288c921a8654f7b35d6ba0466e8a5c7795d8d2053be4e6c990f17",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R2-bbr_to_cubic__2019-03-10.npz",
+        "track": "R2-bbr->cubic",
+        "day": "2019-03-10",
+        "created": "2026-12-04T17:46:17.032Z",
+        "npz_generation": "1796406376990683",
+        "meta_generation": "1796406378721567",
+        "npz_sha256": "42b20f00f0041586bfeacda8e52ff268ca3a7a1ee4d0319e36b0157c4268dd58",
+        "generation_in_meta": "1796406376990683",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "42b20f00f0041586bfeacda8e52ff268ca3a7a1ee4d0319e36b0157c4268dd58",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R2-bbr_to_cubic__2019-03-11.npz",
+        "track": "R2-bbr->cubic",
+        "day": "2019-03-11",
+        "created": "2026-12-04T17:46:44.845Z",
+        "npz_generation": "1796406404836283",
+        "meta_generation": "1796406406426934",
+        "npz_sha256": "f2a1bc59d1f2d5d51697aa13f2d807e825d823111d46df1552b6d68bccaab52b",
+        "generation_in_meta": "1796406404836283",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "f2a1bc59d1f2d5d51697aa13f2d807e825d823111d46df1552b6d68bccaab52b",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R2-bbr_to_cubic__2019-03-12.npz",
+        "track": "R2-bbr->cubic",
+        "day": "2019-03-12",
+        "created": "2026-12-04T17:47:17.077Z",
+        "npz_generation": "1796406437070650",
+        "meta_generation": "1796406438728808",
+        "npz_sha256": "16560d70be7489677033eef2f1a7caef8f87ae6caff3df4a52fb411d52a1101a",
+        "generation_in_meta": "1796406437070650",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "16560d70be7489677033eef2f1a7caef8f87ae6caff3df4a52fb411d52a1101a",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R2-bbr_to_cubic__2019-03-13.npz",
+        "track": "R2-bbr->cubic",
+        "day": "2019-03-13",
+        "created": "2026-12-04T17:47:48.198Z",
+        "npz_generation": "1796406468192324",
+        "meta_generation": "1796406469810526",
+        "npz_sha256": "2a4f15c0d2a210dd12dff6b193c3467cd830c4ea88eca072a4d2d920f3f99930",
+        "generation_in_meta": "1796406468192324",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "2a4f15c0d2a210dd12dff6b193c3467cd830c4ea88eca072a4d2d920f3f99930",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R2-bbr_to_cubic__2019-03-14.npz",
+        "track": "R2-bbr->cubic",
+        "day": "2019-03-14",
+        "created": "2026-12-04T17:48:17.623Z",
+        "npz_generation": "1796406497615657",
+        "meta_generation": "1796406499494303",
+        "npz_sha256": "3a0bd51fb535b8aecf3455003023352b97f7d0f7b2d285bb8cafb99dd783d762",
+        "generation_in_meta": "1796406497615657",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "3a0bd51fb535b8aecf3455003023352b97f7d0f7b2d285bb8cafb99dd783d762",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R2-cubic_to_bbr__2019-03-10.npz",
+        "track": "R2-cubic->bbr",
+        "day": "2019-03-10",
+        "created": "2026-12-04T17:46:39.157Z",
+        "npz_generation": "1796406399151758",
+        "meta_generation": "1796406400779559",
+        "npz_sha256": "7703a3b915b2a098de2fe55d9df4f3dac43823a1cd0d6fdb025e95ed81d9357e",
+        "generation_in_meta": "1796406399151758",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "7703a3b915b2a098de2fe55d9df4f3dac43823a1cd0d6fdb025e95ed81d9357e",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R2-cubic_to_bbr__2019-03-11.npz",
+        "track": "R2-cubic->bbr",
+        "day": "2019-03-11",
+        "created": "2026-12-04T17:46:51.381Z",
+        "npz_generation": "1796406411375479",
+        "meta_generation": "1796406413009236",
+        "npz_sha256": "084d92dec2b73b84671bcc42e4a447fb454928d4d4886407458882852c4e066a",
+        "generation_in_meta": "1796406411375479",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "084d92dec2b73b84671bcc42e4a447fb454928d4d4886407458882852c4e066a",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R2-cubic_to_bbr__2019-03-12.npz",
+        "track": "R2-cubic->bbr",
+        "day": "2019-03-12",
+        "created": "2026-12-04T17:47:24.039Z",
+        "npz_generation": "1796406444032852",
+        "meta_generation": "1796406444943339",
+        "npz_sha256": "5fbbd00bc68ee8c382f2c41598a765b71e7421726a1371e668c560f2efd75c88",
+        "generation_in_meta": "1796406444032852",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "5fbbd00bc68ee8c382f2c41598a765b71e7421726a1371e668c560f2efd75c88",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R2-cubic_to_bbr__2019-03-13.npz",
+        "track": "R2-cubic->bbr",
+        "day": "2019-03-13",
+        "created": "2026-12-04T17:47:55.702Z",
+        "npz_generation": "1796406475696117",
+        "meta_generation": "1796406477305366",
+        "npz_sha256": "696d620baf70afc7f60b4fcefde6d666e3624b925f40b9041293aa056d0dff59",
+        "generation_in_meta": "1796406475696117",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "696d620baf70afc7f60b4fcefde6d666e3624b925f40b9041293aa056d0dff59",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R2-cubic_to_bbr__2019-03-14.npz",
+        "track": "R2-cubic->bbr",
+        "day": "2019-03-14",
+        "created": "2026-12-04T17:48:23.838Z",
+        "npz_generation": "1796406503833355",
+        "meta_generation": "1796406505456559",
+        "npz_sha256": "b8b599be02f460f0b2688d5e3ac88fe827a1b92bfc807eac9ae54cbd04638e79",
+        "generation_in_meta": "1796406503833355",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "b8b599be02f460f0b2688d5e3ac88fe827a1b92bfc807eac9ae54cbd04638e79",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R3-full__2025-06-10.npz",
+        "track": "R3-full",
+        "day": "2025-06-10",
+        "created": "2026-12-04T18:18:15.549Z",
+        "npz_generation": "1796408295532385",
+        "meta_generation": "1796408297426428",
+        "npz_sha256": "3f7c8ac2fa9876259ed68aef801cb8d94d9554cd03ada605ed6c951d62ca8c49",
+        "generation_in_meta": "1796408295532385",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "3f7c8ac2fa9876259ed68aef801cb8d94d9554cd03ada605ed6c951d62ca8c49",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R3-full__2025-06-11.npz",
+        "track": "R3-full",
+        "day": "2025-06-11",
+        "created": "2026-12-04T18:21:52.704Z",
+        "npz_generation": "1796408512692283",
+        "meta_generation": "1796408514345901",
+        "npz_sha256": "48ee3a752923f3fd757259c8c4c1875a1764f505452538fde915587e744a513f",
+        "generation_in_meta": "1796408512692283",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "48ee3a752923f3fd757259c8c4c1875a1764f505452538fde915587e744a513f",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R3-full__2025-06-12.npz",
+        "track": "R3-full",
+        "day": "2025-06-12",
+        "created": "2026-12-04T18:23:53.195Z",
+        "npz_generation": "1796408633188517",
+        "meta_generation": "1796408635029191",
+        "npz_sha256": "9cd198f5b69da08d4931c6fa7cc92013fd79b3f4f61dbbf43cfabf68690b3f04",
+        "generation_in_meta": "1796408633188517",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "9cd198f5b69da08d4931c6fa7cc92013fd79b3f4f61dbbf43cfabf68690b3f04",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R3-full__2025-06-13.npz",
+        "track": "R3-full",
+        "day": "2025-06-13",
+        "created": "2026-12-04T18:27:05.801Z",
+        "npz_generation": "1796408825783910",
+        "meta_generation": "1796408827716821",
+        "npz_sha256": "66e4e950136c7e9a476adc7f50896297e3c851a137677a9f9dcaace954f0c8ff",
+        "generation_in_meta": "1796408825783910",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "66e4e950136c7e9a476adc7f50896297e3c851a137677a9f9dcaace954f0c8ff",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R3-full__2025-06-14.npz",
+        "track": "R3-full",
+        "day": "2025-06-14",
+        "created": "2026-12-04T18:30:06.504Z",
+        "npz_generation": "1796409006490542",
+        "meta_generation": "1796409008394724",
+        "npz_sha256": "22126813b48ce5c185aa2000d84b384c51d9debd68e73c3dc468e84072c822f2",
+        "generation_in_meta": "1796409006490542",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "22126813b48ce5c185aa2000d84b384c51d9debd68e73c3dc468e84072c822f2",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R3-full__2026-01-01.npz",
+        "track": "R3-full",
+        "day": "2026-01-01",
+        "created": "2026-12-04T14:22:00.057Z",
+        "npz_generation": "1796394120049070",
+        "meta_generation": "1796394121469425",
+        "npz_sha256": "ab526d1f5cce149d9140f9564f6cb7a9ee95cff46f2d64e5284f65fba7d87d01",
+        "generation_in_meta": null,
+        "code_version": null,
+        "sha_in_meta": null,
+        "hash_agrees": null,
+        "generation_agrees": null
+      },
+      {
+        "file": "R3-full__2026-01-02.npz",
+        "track": "R3-full",
+        "day": "2026-01-02",
+        "created": "2026-12-04T14:23:10.038Z",
+        "npz_generation": "1796394190028280",
+        "meta_generation": "1796394191404798",
+        "npz_sha256": "bbbe60a180cb09b995f991aa8ca9656c6254b7caa5ccf743e8575f8e55f462c4",
+        "generation_in_meta": null,
+        "code_version": null,
+        "sha_in_meta": null,
+        "hash_agrees": null,
+        "generation_agrees": null
+      },
+      {
+        "file": "R3-full__2026-01-03.npz",
+        "track": "R3-full",
+        "day": "2026-01-03",
+        "created": "2026-12-04T14:29:58.859Z",
+        "npz_generation": "1796394598850282",
+        "meta_generation": "1796394600238596",
+        "npz_sha256": "b49690f4e430e444aa4c8e1820db34ef3b7b0320b1c6a5f7609e487a7e1297a9",
+        "generation_in_meta": null,
+        "code_version": null,
+        "sha_in_meta": null,
+        "hash_agrees": null,
+        "generation_agrees": null
+      },
+      {
+        "file": "R3-full__2026-01-04.npz",
+        "track": "R3-full",
+        "day": "2026-01-04",
+        "created": "2026-12-04T14:35:11.347Z",
+        "npz_generation": "1796394911338954",
+        "meta_generation": "1796394912748266",
+        "npz_sha256": "0abfd6270ee33c86cdd0ae50a2b457f95a87cf00aa0ea33d859d2d63314d6090",
+        "generation_in_meta": null,
+        "code_version": null,
+        "sha_in_meta": null,
+        "hash_agrees": null,
+        "generation_agrees": null
+      },
+      {
+        "file": "R3-full__2026-01-05.npz",
+        "track": "R3-full",
+        "day": "2026-01-05",
+        "created": "2026-12-04T14:36:26.636Z",
+        "npz_generation": "1796394986629428",
+        "meta_generation": "1796394987968181",
+        "npz_sha256": "3b8eeca7306bd0588860f4f565bcec92b9ff01a1b0f9618a5a44c7a05010837c",
+        "generation_in_meta": null,
+        "code_version": null,
+        "sha_in_meta": null,
+        "hash_agrees": null,
+        "generation_agrees": null
+      },
+      {
+        "file": "R3-full__2026-01-06.npz",
+        "track": "R3-full",
+        "day": "2026-01-06",
+        "created": "2026-12-04T14:37:30.397Z",
+        "npz_generation": "1796395050387624",
+        "meta_generation": "1796395050974058",
+        "npz_sha256": "40144c6f05a2aaed0efabee154d895e9ad33296da5aa52bcf3f644b66c81ba2f",
+        "generation_in_meta": null,
+        "code_version": null,
+        "sha_in_meta": null,
+        "hash_agrees": null,
+        "generation_agrees": null
+      },
+      {
+        "file": "R3-full__2026-01-07.npz",
+        "track": "R3-full",
+        "day": "2026-01-07",
+        "created": "2026-12-04T14:38:25.985Z",
+        "npz_generation": "1796395105978482",
+        "meta_generation": "1796395107351110",
+        "npz_sha256": "f526ea62e15fd8ce03bd026ce4a81ff3f39e3154bba668151378f8b967c82df8",
+        "generation_in_meta": null,
+        "code_version": null,
+        "sha_in_meta": null,
+        "hash_agrees": null,
+        "generation_agrees": null
+      },
+      {
+        "file": "R3-shared-sensitivity__2026-01-01.npz",
+        "track": "R3-shared-sensitivity",
+        "day": "2026-01-01",
+        "created": "2026-12-04T14:49:26.357Z",
+        "npz_generation": "1796395766350688",
+        "meta_generation": "1796395766543670",
+        "npz_sha256": "5c2782e249f1474fc2a72f97fad683cea6874d2407d3aa9205de1a44226c0b16",
+        "generation_in_meta": null,
+        "code_version": null,
+        "sha_in_meta": null,
+        "hash_agrees": null,
+        "generation_agrees": null
+      },
+      {
+        "file": "R3-shared-sensitivity__2026-01-02.npz",
+        "track": "R3-shared-sensitivity",
+        "day": "2026-01-02",
+        "created": "2026-12-04T14:50:09.040Z",
+        "npz_generation": "1796395809033549",
+        "meta_generation": "1796395809286769",
+        "npz_sha256": "c1ac24e38d9f3aba992b0a0f18e97a014506363e72503b320b7d2797ed69cf06",
+        "generation_in_meta": null,
+        "code_version": null,
+        "sha_in_meta": null,
+        "hash_agrees": null,
+        "generation_agrees": null
+      },
+      {
+        "file": "R3-shared-sensitivity__2026-01-03.npz",
+        "track": "R3-shared-sensitivity",
+        "day": "2026-01-03",
+        "created": "2026-12-04T14:52:19.926Z",
+        "npz_generation": "1796395939907738",
+        "meta_generation": "1796395940133207",
+        "npz_sha256": "f13338b83b17371eeffaa16a16443d72d4f7e9c834a660a655c152a9d30e92d5",
+        "generation_in_meta": null,
+        "code_version": null,
+        "sha_in_meta": null,
+        "hash_agrees": null,
+        "generation_agrees": null
+      },
+      {
+        "file": "R3-shared-sensitivity__2026-01-04.npz",
+        "track": "R3-shared-sensitivity",
+        "day": "2026-01-04",
+        "created": "2026-12-04T14:53:57.781Z",
+        "npz_generation": "1796396037775177",
+        "meta_generation": "1796396038032478",
+        "npz_sha256": "db2294b67a1b973d467e1d027e3f6a9e8db6a23afb8500fe1fb289d8a4fc4005",
+        "generation_in_meta": null,
+        "code_version": null,
+        "sha_in_meta": null,
+        "hash_agrees": null,
+        "generation_agrees": null
+      },
+      {
+        "file": "R3-shared-sensitivity__2026-01-05.npz",
+        "track": "R3-shared-sensitivity",
+        "day": "2026-01-05",
+        "created": "2026-12-04T14:54:27.158Z",
+        "npz_generation": "1796396067151577",
+        "meta_generation": "1796396067317322",
+        "npz_sha256": "275da3aee5140953a917c96f3e8ddcbf96d259e9ac756f67e559c4fe32635218",
+        "generation_in_meta": null,
+        "code_version": null,
+        "sha_in_meta": null,
+        "hash_agrees": null,
+        "generation_agrees": null
+      },
+      {
+        "file": "R3-shared-sensitivity__2026-01-06.npz",
+        "track": "R3-shared-sensitivity",
+        "day": "2026-01-06",
+        "created": "2026-12-04T14:54:49.680Z",
+        "npz_generation": "1796396089671957",
+        "meta_generation": "1796396090000100",
+        "npz_sha256": "32f1ed16ef1e23c9b20f65baf33bac2a563a61a02f7e8556391f1b129888c9d9",
+        "generation_in_meta": null,
+        "code_version": null,
+        "sha_in_meta": null,
+        "hash_agrees": null,
+        "generation_agrees": null
+      },
+      {
+        "file": "R3-shared-sensitivity__2026-01-07.npz",
+        "track": "R3-shared-sensitivity",
+        "day": "2026-01-07",
+        "created": "2026-12-04T14:55:11.734Z",
+        "npz_generation": "1796396111729162",
+        "meta_generation": "1796396111941587",
+        "npz_sha256": "8dae2244def1fb87b1b87ceccaf31c3b4432d4aa650ff96ccda2f19d3d811591",
+        "generation_in_meta": null,
+        "code_version": null,
+        "sha_in_meta": null,
+        "hash_agrees": null,
+        "generation_agrees": null
+      },
+      {
+        "file": "R3-shared__2026-01-01.npz",
+        "track": "R3-shared",
+        "day": "2026-01-01",
+        "created": "2026-12-04T18:38:55.449Z",
+        "npz_generation": "1796409535438839",
+        "meta_generation": "1796409537927057",
+        "npz_sha256": "8c107ef6c207fa30387d5e833f70a728d3c6cfce720a71d7d9d42a3111564288",
+        "generation_in_meta": "1796409535438839",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "8c107ef6c207fa30387d5e833f70a728d3c6cfce720a71d7d9d42a3111564288",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R3-shared__2026-01-02.npz",
+        "track": "R3-shared",
+        "day": "2026-01-02",
+        "created": "2026-12-04T18:40:10.936Z",
+        "npz_generation": "1796409610928791",
+        "meta_generation": "1796409612453706",
+        "npz_sha256": "6ec6fd46c09882a9325afc105dee3c11e449557712115edd0fd43be974a5141b",
+        "generation_in_meta": "1796409610928791",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "6ec6fd46c09882a9325afc105dee3c11e449557712115edd0fd43be974a5141b",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R3-shared__2026-01-03.npz",
+        "track": "R3-shared",
+        "day": "2026-01-03",
+        "created": "2026-12-04T18:47:05.929Z",
+        "npz_generation": "1796410025923481",
+        "meta_generation": "1796410027691768",
+        "npz_sha256": "b77c5ced20bd9b036a13930a28a84884246c9df0a11d3310bd444151deb76586",
+        "generation_in_meta": "1796410025923481",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "b77c5ced20bd9b036a13930a28a84884246c9df0a11d3310bd444151deb76586",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R3-shared__2026-01-04.npz",
+        "track": "R3-shared",
+        "day": "2026-01-04",
+        "created": "2026-12-04T18:51:57.529Z",
+        "npz_generation": "1796410317523821",
+        "meta_generation": "1796410319222956",
+        "npz_sha256": "544159141464337927796fceb77939e8ff7cdb4daa5bba5b372174653198cff0",
+        "generation_in_meta": "1796410317523821",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "544159141464337927796fceb77939e8ff7cdb4daa5bba5b372174653198cff0",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R3-shared__2026-01-05.npz",
+        "track": "R3-shared",
+        "day": "2026-01-05",
+        "created": "2026-12-04T18:53:10.109Z",
+        "npz_generation": "1796410390095067",
+        "meta_generation": "1796410392409477",
+        "npz_sha256": "02c8ec74ba44f17b41c1a05af8a9d73cca924cb1134300d1685362dbbbac3cfc",
+        "generation_in_meta": "1796410390095067",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "02c8ec74ba44f17b41c1a05af8a9d73cca924cb1134300d1685362dbbbac3cfc",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R3-shared__2026-01-06.npz",
+        "track": "R3-shared",
+        "day": "2026-01-06",
+        "created": "2026-12-04T18:54:38.485Z",
+        "npz_generation": "1796410478474724",
+        "meta_generation": "1796410480120205",
+        "npz_sha256": "a1b461c6fdaefdc81b93eb85342e00ea60d60de38a7aa8e350e381b86cb964af",
+        "generation_in_meta": "1796410478474724",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "a1b461c6fdaefdc81b93eb85342e00ea60d60de38a7aa8e350e381b86cb964af",
+        "hash_agrees": true,
+        "generation_agrees": true
+      },
+      {
+        "file": "R3-shared__2026-01-07.npz",
+        "track": "R3-shared",
+        "day": "2026-01-07",
+        "created": "2026-12-04T18:55:56.842Z",
+        "npz_generation": "1796410556835509",
+        "meta_generation": "1796410558433805",
+        "npz_sha256": "2d1287970b464728fe383912f75d3923c250ab7f944325363a197c9ecdcf95c8",
+        "generation_in_meta": "1796410556835509",
+        "code_version": "paper4_supp_v2",
+        "sha_in_meta": "2d1287970b464728fe383912f75d3923c250ab7f944325363a197c9ecdcf95c8",
+        "hash_agrees": true,
+        "generation_agrees": true
+      }
+    ]
+  },
+  "cold_summary": {
+    "id": "1rOpX92b0S87azYWV7KD7MyLsa33_0jkf",
+    "size": 259702,
+    "readback_sha256": "3b62abf72ad6118314b9c3be2e2d486038f481e4e87fdc96f0b5ff8e035c8fd1"
+  },
+  "documents": {
+    "file_sha256": {
+      "manuscript/MONOTCP_PAPER.pdf": "849032d923f1cb6a1df89167410cd24c9fd3e9c39febf7b491d52fc9f3e63cd6",
+      "manuscript/MONOTCP_SUPPLEMENT.pdf": "697117f6c3aaff7ca5301b8a3e51792ddce09c43380665e25fcdaa84513e29fa",
+      "manuscript/data/supplementary_precision_summary.json": "3b62abf72ad6118314b9c3be2e2d486038f481e4e87fdc96f0b5ff8e035c8fd1",
+      "manuscript/data/paper4_frozen_tables.json": "9a5b730d963a8e82d0a6d3136802acd0857c8128c6ad682b59e56f74491f47f8",
+      "scripts/run_supplementary_precision.py": "ea290f793244415b9f66ab645a0d4d5764bc05129fe92c12b147ed937ecb4bb8",
+      "src/monotcp_ttp/experiment.py": "731a3fbb302ff00f24f925a5db7a594e48cc8870b667f8e046b54f92d450530e"
+    },
+    "latex_tables": {
+      "tabs4_supp_precision_regimes.tex": {
+        "sha256": "15d13a0ba23c4960770ec4b2e63084299ca010039d3e842ee32727c562ce1b9c",
+        "reproduced_from_pre_supplement_snapshot": false
+      },
+      "tabs1_audit.tex": {
+        "sha256": "067e38f7e24cf0a468b9f07ce87725c50d48c502d4b7b644082b3385c8d9bf21",
+        "reproduced_from_pre_supplement_snapshot": true
+      },
+      "tab1_main_part1.tex": {
+        "sha256": "3084bafce49b035d6bbb057a0bd1ce7d3352c8bb43386534938f2639fb505e79",
+        "reproduced_from_pre_supplement_snapshot": true
+      },
+      "tabs2_l2_daily.tex": {
+        "sha256": "2c91b1857e6746bab182c0a04b8b9e0241e0eba0be17a4e926d5f8fd80c9ea55",
+        "reproduced_from_pre_supplement_snapshot": true
+      },
+      "tab1_main_part2.tex": {
+        "sha256": "059b05af495e6bebc75d29a75202636a71b2c12cc91d7b966243dd12d358ba6b",
+        "reproduced_from_pre_supplement_snapshot": true
+      },
+      "tab4_known_law.tex": {
+        "sha256": "e6df29bba51d9d0f830d56a62596e9ab125e2fa296a805d4e030ef5cfdc8cf93",
+        "reproduced_from_pre_supplement_snapshot": true
+      },
+      "tab2_ablations.tex": {
+        "sha256": "53daf40da9789bbeaabea05820da3f3a40f16909cb652bf80bed88439166552f",
+        "reproduced_from_pre_supplement_snapshot": true
+      },
+      "tab3_policy_latency.tex": {
+        "sha256": "aa9ee4bea7b13ed0e841bee8368ecebc4c82cc389c942fc52d3235e77fdb5581",
+        "reproduced_from_pre_supplement_snapshot": true
+      },
+      "tabs5_supp_precision_details.tex": {
+        "sha256": "40f71ffb01d909529fb52548e7064961b34ded5a98e467ae14d2b1986c6da689",
+        "reproduced_from_pre_supplement_snapshot": false
+      }
+    },
+    "Independent_recompiled_pdf_matches_every_page_text_and_raster_at_72dpi": {
+      "main": 19,
+      "supplement": 5
+    },
+    "S4_regimes_verified": 12,
+    "S5_external_rows_verified": 8,
+    "S5_internal_or_secondary_rows_verified": 5,
+    "citations_used_total": [
+      30,
+      30
+    ],
+    "abstract_english_and_whitespace_counts": [
+      220,
+      240
+    ],
+    "highlight_lengths": [
+      77,
+      73,
+      77,
+      79,
+      76
+    ],
+    "Overfull_hboxes": 0,
+    "supplement_S5_body_font_pt": 5.82
+  },
+  "code": {
+    "pytest_passed": 26,
+    "pytest_total": 26,
+    "changed_scoring_export_test_files_ruff_findings": 0,
+    "full_tree_ruff_findings_in_generate_figures_C408": 9,
+    "independent_local_hit_backfilled_cloud_mock_via_run_shard": true,
+    "remote_skip_accepts_wrong_version_and_generation": true,
+    "legacy_remote_skip_accepts_NPZ_with_counts_only": true,
+    "formal_load_rejects_counts_only": true
+  },
+  "minor_revisions": [
+    "Publish the exact 28/15 provenance split including verified pilot and the 14 legacy 2026 track-days; do not assign a retrospective v2 producer version without evidence. Match remote object generation, scorer provenance and every indexed array in formal skip validation. Distinguish pooled CRPS and session count parity from identical raw sessions or cross-GPU q95 parity.",
+    "In section 7.1 R1 complete-ladder 3a CRPS is 0.0523373012361874 s, 0.05234 rounded; all-ACK R1 primary mean is 0.05230364720716376 s. Caption S4 should distinguish all-ACK and complete-ladder session counts (R1 8804 vs 8557). Use pinball loss at 0.95 where a reduction is claimed. Label B=10000 as supplementary fixed before replay after seeing original analysis.",
+    "Remove author and double-blind placeholders; finalize CRediT, funding, competing interests, AI disclosure and code access/grant plan. Increase S5 table readability if possible."
+  ]
+}

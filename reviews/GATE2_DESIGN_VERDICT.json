@@ -1,0 +1,51 @@
+{
+  "paper": "论文4 · MonoTCP-TTP v2",
+  "domain": "Communications × AI (Zero Conformal Prediction, Zero Security Detection)",
+  "target_venues": [
+    "IEEE/ACM Transactions on Networking (IEEE/ACM ToN)",
+    "IEEE Transactions on Network and Service Management (IEEE TNSM)",
+    "Computer Networks (Elsevier)"
+  ],
+  "stage": "Gate 2 Design Audit Lock",
+  "verdict": "PASS",
+  "blocking_issues": [],
+  "decided_at": "2026-11-30T04:06:00+08:00",
+  "reviewers": {
+    "codex_theory_audit": {
+      "model": "codex/gpt-6.2-sol (high)",
+      "report": "论文4/reviews/_codex_theory_audit.md",
+      "verdict": "PASS",
+      "fatal_count": 0,
+      "critical_count": 0
+    },
+    "antigravity_gate2_design_audit": {
+      "model": "antigravity-native pro (Gemini 4 Hydrogen Extra High, session 903322d9)",
+      "report": "论文4/reviews/_agy_gate2_review.md",
+      "verdict": "PASS",
+      "blocking_issues": []
+    }
+  },
+  "frozen_planning_artifacts": [
+    "论文4/planning/THEORY_AUDIT.md",
+    "论文4/planning/RESEARCH_PROPOSAL.md",
+    "论文4/planning/EXPERIMENT_PLAN.md",
+    "论文4/planning/PREREG.json",
+    "论文4/configs/split_lock.json"
+  ],
+  "closed_gate2_blockers_summary": [
+    "BLK-1 resolved: Aligned configs/split_lock.json schemas, RESEARCH_PROPOSAL.md, and EXPERIMENT_PLAN.md 1-to-1 with THEORY_AUDIT.md Theorem 1 — context h includes lagged_tau_1, lagged_size_1, lagged_size_over_dr, lagged_size_over_cwnd_mss, and lagged_valid (MSS from snd_mss on 2024-2026 / 1460B fallback on 2019; max(..., 1e-6) guards); candidate byte size s enters SOLELY via normalized scalar s_tilde = log(1 + s/s_0) into (3a)/(3b).",
+    "BLK-2 resolved: Scoped Table 1 real single-draw Puffer R1-R4 evaluations strictly to identifiable CRPS, pairwise excess CRPS (Delta CRPS = Delta D_{CDF,mu}^2), and q90/q95/q99 tail pinball loss; restricted exact conditional-law D_{CDF,mu}^2(F, F_z) and W_2^2(nu_g, nu_z) strictly to Table 2 known-law synthetic/semi-synthetic verification.",
+    "BLK-3 resolved: Locked lagged causal guard ack_time_ns(prev) <= sent_time_ns(curr) and tau_prev > 0 (lagged_valid = 0 & zero imputation on cold start / un-acked prev / video_ts resets), pairwise zero session_id overlap across (train, val, blind_test, ips_eval), R1 bbr filter, R3 2019->2026 train/val days & CC filters, L2 checkpoint pairing, Theorem 3 A_adm(h; b, alpha_stall) notation + smallest-byte fallback argmin_{m in A(h)} s_m, and single-action L2 IPS positivity (p >= 0.001) cleanly separated from E_{i,j}."
+  ],
+  "stage3_non_blocking_config_locks": [
+    "Explicitly lock primary (3a) CMNN vs (3b) monotone s-spline variant/loss and unconstrained base (q, F) supplier for Ladder-Isotonic-Projection in W&B config.",
+    "Explicitly lock L2/L3 common deadline b(h), alpha_stall, MPC utility parameters, counterfactual trace model, and IPS estimator diagnostics.",
+    "Record CPU/GPU runtime spec for the < 1.0 ms target / > 2.0 ms NO-GO 10-format batch latency benchmark."
+  ],
+  "execution_constraints": {
+    "mac_storage_policy": "0 large weights or raw datasets on Mac (< 50 MB code/docs only)",
+    "colab_gpu_policy": "Google Colab A100 80GB preferred (or G4 RTX PRO 6000) with retry backoff & immediate nvidia-smi verification",
+    "cloud_storage": "Google Cloud Storage (GCS) + Google Drive for Puffer streams & checkpoints",
+    "wandb_project": "693623649-/paper4-monotcp-ttp"
+  }
+}

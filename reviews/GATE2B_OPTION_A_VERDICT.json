@@ -1,0 +1,37 @@
+{
+  "paper": "论文4 · MonoTCP-TTP v2",
+  "gate": "Gate 2B (Pre-Blind Option A Protocol Amendment)",
+  "recorded_at": "2026-12-01T01:26:56+08:00",
+  "author_approval": "Option A approved by author (2026-12-01); zero blind-test metrics viewed prior to amendment",
+  "split_version": "paper4_puffer_split_lock_v2.1_option_a",
+  "verdict": "PASS",
+  "blocker_count": 0,
+  "auditor": "Antigravity subagent e2b14868 (Model=pro, read-only closure re-check)",
+  "amendment_summary": "Replaced unavailable lagged_size_over_cwnd_mss with lagged_size_over_cwnd = lagged_size_1 / max(cwnd, 1e-6) (units: bytes/segment; actual path MSS and byte-level cwnd occupancy explicitly unobserved; models.py:10 context_scale log1p() non-equivalence to 1460 B fixed scaling explicitly disclosed) identically across CausalFeatures.transform (data_puffer.py) and L3 closed-loop replay_day (experiment.py). Fixed PufferStream GCS gzip range decoding (session_kwargs={'auto_decompress': False}) and 2018 legacy expt_settings parsing.",
+  "frozen_sha256": {
+    "configs/split_lock.json": "5e5b80ca7a91cd2cbb9d77065dd5ff9767325337fb43b8c90f6cdf89218eda99",
+    "planning/PREREG.json": "96c1aaf6ac7cde123f6b42e9e2955adb3d13e06aa6ec4cb3743ddc694b0de7cf",
+    "planning/RESEARCH_PROPOSAL.md": "28ed9a13fd7adab5b03258f1c2d6750100013745fa5e9eff9f018317771b7af6",
+    "planning/EXPERIMENT_PLAN.md": "53844e04f5d7da8895276511bfce1e4a9fdbe47f6294faa96058e0c7c38fab7f",
+    "planning/THEORY_AUDIT.md": "a1ca4b8ce65f4964bffab7ab03d37ed6577f4286304945e2ee01b3f147630f40"
+  },
+  "verification": {
+    "ruff_check_root_and_subdir": "PASS (0 errors, 11 files formatted)",
+    "pytest": "16 passed",
+    "dry_run_synthetic": "PASS (exit 0)",
+    "live_puffer_2day_verify": {
+      "2019-03-01": {
+        "sends": 516352,
+        "matched": 514402,
+        "matched_fraction": 0.99622,
+        "tau_below_min_rtt_pct": 0.0
+      },
+      "2025-06-01": {
+        "sends": 5789074,
+        "matched": 5777753,
+        "matched_fraction": 0.99804,
+        "tau_below_min_rtt_pct": 7e-05
+      }
+    }
+  }
+}

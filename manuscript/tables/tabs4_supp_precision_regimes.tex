@@ -1,0 +1,30 @@
+\begin{table}[!htbp]
+\centering
+\caption{Completed supplementary precision replay ($B=10{,}000$, fixed unshrunk $m=300$, specified after observing the pre-registered Stage~3 $B=2{,}000$ resolution floor and locked prior to replaying the 30 frozen checkpoints without retraining; 5 locked seeds $\{42,\dots,46\}$, $43/43$ locked track-days, reconciled $300/300$ against frozen Stage~3 pooled CRPS with $0$ session mismatches and $\max|\Delta|=3.14\times 10^{-8}$). Separate Holm-Bonferroni correction is applied per metric across all $m=300$ contrasts (minimum attainable $p_{\mathrm{Holm}} = 300/10{,}001 = 0.0300$). Session counts list both all-ACKed comparators and complete-ladder projection subsets (ACK / Lad.).}
+\label{tab:supp_precision_regimes}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Regime & Sessions (ACK / Lad.) & Paired Rows ($5\times$) & Ladder Rows ($5\times$) & Ext20 CRPS Fav. & Ext20 CRPS Sig. & Ext20 $q_{95}$ Fav. & Ext20 $q_{95}$ Sig. \\
+\midrule
+R2-bbr$\to$cubic & 661 / 660 & 4,988,010 & 4,985,935 & 20/20 & 18/20 & 20/20 & 19/20 \\
+R2-cubic$\to$bbr & 624 / 623 & 4,231,895 & 4,230,565 & 19/20 & 18/20 & 20/20 & 17/20 \\
+R1 & 8,804 / 8,557 & 78,155,585 & 75,803,080 & 20/20 & 20/20 & 20/20 & 20/20 \\
+R4/R1 & 8,774 / 8,461 & 7,902,565 & 7,658,435 & 20/20 & 20/20 & 20/20 & 20/20 \\
+R3-full/2025 & 14,059 / 13,518 & 124,500,340 & 119,011,650 & 20/20 & 20/20 & 20/20 & 20/20 \\
+R4/R3-full/2025 & 14,023 / 13,300 & 12,380,405 & 11,864,045 & 20/20 & 20/20 & 20/20 & 20/20 \\
+R3-full/2026 & 21,880 / 21,878 & 214,308,460 & 214,150,575 & 20/20 & 20/20 & 20/20 & 20/20 \\
+R4/R3-full/2026 & 21,817 / 21,815 & 22,638,015 & 22,590,980 & 20/20 & 20/20 & 20/20 & 20/20 \\
+R3-shared & 21,880 / 21,878 & 214,308,460 & 214,150,575 & 20/20 & 20/20 & 20/20 & 20/20 \\
+R4/R3-shared & 21,817 / 21,815 & 22,638,015 & 22,590,980 & 20/20 & 20/20 & 20/20 & 20/20 \\
+R3-shared-sensitivity & 21,880 / 21,878 & 214,308,460 & 214,150,575 & 20/20 & 20/20 & 20/20 & 20/20 \\
+R4/R3-shared-sensitivity & 21,817 / 21,815 & 22,638,015 & 22,590,980 & 20/20 & 20/20 & 20/20 & 20/20 \\
+\midrule
+\textbf{All 12 Regimes (Ext20)} & --- & --- & --- & \textbf{239/240} & \textbf{236/240} & \textbf{240/240} & \textbf{236/240} \\
+\textbf{Full $m=300$ Family (Two-Sided)} & \multicolumn{3}{r}{CRPS Sig.: \textbf{278/300} (271 fav., 7 unfav. internal)} & \multicolumn{4}{r}{$q_{95}$ Sig.: \textbf{277/300} (264 fav., 13 unfav. internal)} \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+\begin{minipage}{\textwidth}\scriptsize\textit{Notes:} The pre-registered Stage~3 primary bootstrap ($B=2{,}000$, $m=300$, $0/300$ Holm-significant, $p_{\mathrm{Holm}} \ge 0.149925$) is preserved untouched. All 12 slices overlap by design (e.g., \texttt{R4} slow paths are strict subsets of \texttt{R1}/\texttt{R3}; \texttt{R3-full/2026}, \texttt{R3-shared}, and \texttt{R3-shared-sensitivity} share the \texttt{2026-01-01..07} window), totaling $170{,}960{,}242$ single-seed ($854{,}801{,}210$ five-seed) parent ACKed row-visits. Zero external baselines achieve an unfavorably Holm-significant contrast against \texttt{3a} under either CRPS or $q_{95}$. Cross-device reconciliation on \texttt{R3-shared-sensitivity} (RTX PRO 6000 G4 vs.\ Stage~3 A100) verified exact session counts and pooled CRPS point estimates ($\max|\Delta|=9.12\times 10^{-10}$ across 50 contrasts; pooled non-projection $q_{95}$ $\max|\Delta|=1.12\times 10^{-8}$ across 46 contrasts; per-session $q_{95}$ cross-device equality is not established by Stage~3 receipts).\end{minipage}
+\end{table}

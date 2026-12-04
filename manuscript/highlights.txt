@@ -1,0 +1,5 @@
+- 53-day Puffer audit: min_rtt fails 0.000055% vs. 38.30% for naive rate floor.
+- Reflected/bounded CMNN bi-monotone head (3a) avoids ReLU convex collapse.
+- 3a wins 236/240 CRPS & 236/240 q95 Holm tests vs 20 baselines (B=10k, m=300).
+- Primary 3a achieves strictly 0 crossings, 0 FSD inversions, and 0 L3 paradoxes.
+- Clears <2.0 ms A100 ladder latency gate (1.032-1.134 ms p95 across 15 runs).

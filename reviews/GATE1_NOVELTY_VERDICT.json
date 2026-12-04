@@ -1,0 +1,50 @@
+{
+  "paper": "论文4 · MonoTCP-TTP v2",
+  "domain": "Communications × AI (Zero Conformal Prediction, Zero Security Detection)",
+  "target_venues": [
+    "IEEE/ACM Transactions on Networking (IEEE/ACM ToN)",
+    "IEEE Transactions on Network and Service Management (IEEE TNSM)",
+    "Computer Networks (Elsevier)"
+  ],
+  "stage": "Gate 1H Closure Lock",
+  "verdict": "GO",
+  "independent_publishability_non_overlap": true,
+  "decided_at": "2026-11-30T03:02:00+08:00",
+  "reviewers": {
+    "antigravity_gate1d": {
+      "model": "antigravity-native inherit (session b69e0c7e)",
+      "report": "论文4/reviews/_agy_gate1d_review.md",
+      "verdict": "GO"
+    },
+    "codex_gate1h": {
+      "model": "codex/gpt-6.2-sol (high)",
+      "report": "论文4/reviews/_codex_gate1h_review.md",
+      "verdict": "GO",
+      "closure_chain": [
+        "论文4/reviews/_codex_gate1e_review.md",
+        "论文4/reviews/_codex_gate1f_review.md",
+        "论文4/reviews/_codex_gate1g_review.md",
+        "论文4/reviews/_codex_gate1h_review.md"
+      ]
+    }
+  },
+  "evidence_sources": [
+    "论文4/idea-stage/LITERATURE_EVIDENCE.md",
+    "论文4/literature/LINEAGE_GRAPH.md",
+    "论文4/reviews/_agy_gate1d_review.md",
+    "论文4/reviews/_codex_gate1h_review.md"
+  ],
+  "closed_blockers_summary": [
+    "Retracted refuted arbitrary-policy-shift Pythagorean W_2^2/CRPS claim (11.7x / 20.3x counterexamples) and retired YouTube_Android_QUIC (Zenodo 14724247) from identical-target external validation after live 4 MiB streaming verification showed encrypted UDP/443 without TCP_INFO or per-video-chunk app-ACK ground truth.",
+    "Locked Theorem 1 finite-difference weak bi-monotonicity and +epsilon_u * u strict quantile order (valid at piecewise-linear kinks such as (u-1/2)_+), min_rtt physical floor a_theta >= L(h), explicit b_{theta,j} >= 0, non-convex CMNN/spline s-monotonicity, and explicit open-domain / extra strictly positive slope sum conditions for derivative statements.",
+    "Locked Theorem 2(a)-(c): policy-invariant pointwise L^2(du) integral projection (valid non-decreasing finite-2nd-moment quantiles as sufficient condition for W_2^2); separate fixed-measure projections on non-empty, closed, convex K_quant subset L^2(mu x du) and K_cdf subset A_ref (right-continuous valid CDFs, F(t)=0 for t < L(h) a.e., guaranteed non-empty via L in L^2(mu) and feasible F_ref in K_cdf), distinguishing feasible z in K vs. misspecification variational bound (+2||q-p||d(z,K)); exact three-form excess-CRPS distinction via D_{CDF,mu}^2 (integrand-first Delta_CRPS^int, global expected CRPS difference with Tonelli necessity of C < inf, and pointwise-finite CRPS difference); and shared-P(tau|h,s) Lambda_max transfer bound carrying both training z in K and z not in K branches.",
+    "Locked Theorem 3: common-deadline predicted timeout monotonicity in actual candidate byte size s, step-wise size-monotone nominal bitrate verification, and explicit risk-threshold gating P_theta(tau > b | h, s) <= alpha_stall with deterministic smallest-byte fallback.",
+    "Aligned E-03, §2, §3, E-05, E-08, E-09: consistent framing of Puffer's 4 factual regime evaluations + slow-path stratification (< 750 KB/s), unified pre-send Xatu-TTFB-Style inputs (min_rtt, rtt, lagged throughput) with missing native server TTFB disclosure, and full 20-comparator + 4-ablation taxonomy."
+  ],
+  "paper4_stage2_must_prove": [
+    "THEORY_AUDIT.md: Formalize non-emptiness, closedness, convexity, and projection bounds in L^2(mu x du) and A_ref (verifying feasible reference CDF F_ref and member conditions), prove finite-difference weak bi-monotonicity and +epsilon_u * u strict increase (qualifying open differentiable domains & extra slope-sum conditions), prove all three CRPS difference forms with Fubini/Tonelli integrability & pointwise finiteness conditions, prove shared-P(tau|h,s) Lambda_max transfer bounds for both z in K and z not in K, and formalize Theorem 3 common-deadline byte-size ordering + risk-gated fallback.",
+    "RESEARCH_PROPOSAL.md: Freeze exact reflected CMNN / monotone-spline architecture, min_rtt floor, all 20 comparators (incl. Fugu-21bin-MLP, T3P-Transformer, T3P-Quantile, AAR-Style Flow, Xatu-TTFB-Style, MCQRNN-Convex, NQ-Quantile-Only, SCQRNN-Sorted, DeepLattice-BiMono-CDF, PostHoc/Smooth-IDR, Ladder-Isotonic Quantile & CDF anchored on 2505.09075, CausalSim-Style, Veritas-HMM-Style, Kairos-Percentile-MPC, Memento+Fugu), and 4 structural ablations.",
+    "EXPERIMENT_PLAN.md & PREREG.json & configs/split_lock.json: Lock 2019-2026 Puffer day blocks, strict session_id + full-day (11:00 UTC) isolation, video_ts reset handling, 2019 shared-feature alignment, app-ACK denominator audit, separate tables for 4 zero-simulation factual regimes + commit-reconstructed 1-step epsilon_greedy_bba IPS + labeled emulated MPC replay, and p50/p95 batch inference latency.",
+    "Sync 论文4/literature/LINEAGE_GRAPH.md with Gate 1D-1H citations and zero residual YouTube_Android_QUIC main-benchmark framing; author, QA, and prepare Paper 4 HTML execution plan (index.html) + README.md."
+  ]
+}

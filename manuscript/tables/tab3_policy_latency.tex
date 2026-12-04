@@ -1,0 +1,54 @@
+\begin{table}[!htbp]
+\centering
+\caption{Separated downstream policy evaluation and inference latency (5-seed means): (A) L3 labeled trace-driven emulated closed-loop MPC across 81.8M total decisions (strictly separated from zero-simulation Table~\ref{tab:main_ext_part1}); (B) L2 commit-exact 1-step IPS over 7 \texttt{epsilon\_greedy\_bba} days; and (C) NVIDIA A100-SXM4-80GB 10-format ladder batch inference latency (ms).}
+\label{tab:policy_latency}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{Panel A: L3 Emulated Closed-Loop Risk-Gated MPC (Simulated Replay)}} \\
+Scenario (Decisions) & Model & Stall (\%) & SSIM & Fallback (\%) & Paradox (\%) & Paradox Raw \\
+\midrule
+R1 (15.16M) & MonoTCP-TTP (3a) & 0.2160 & 0.98099 & 0.640 & 0.000000 & 0 \\
+ & MonoTCP-TTP (3b) & 0.2163 & 0.98099 & 0.665 & 0.000000 & 1 \\
+ & Fugu-21bin-MLP & 0.2385 & 0.98099 & 0.644 & 0.290519 & 9,910,022 \\
+ & Kairos-Percentile-MPC & 0.0871 & 0.97954 & 1.078 & 0.000000 & 0 \\
+\midrule
+R3-full/2025 (23.80M) & MonoTCP-TTP (3a) & 0.2761 & 0.98107 & 0.626 & 0.000000 & 0 \\
+ & MonoTCP-TTP (3b) & 0.2803 & 0.98106 & 0.648 & 0.000000 & 0 \\
+ & Fugu-21bin-MLP & 0.2902 & 0.98107 & 0.615 & 0.226313 & 12,120,262 \\
+ & Kairos-Percentile-MPC & 0.0910 & 0.97997 & 0.972 & 0.000000 & 0 \\
+\midrule
+R3-full/2026 (42.83M) & MonoTCP-TTP (3a) & 0.2903 & 0.98063 & 0.669 & 0.000000 & 0 \\
+ & MonoTCP-TTP (3b) & 0.2994 & 0.98063 & 0.697 & 0.000000 & 0 \\
+ & Fugu-21bin-MLP & 0.3020 & 0.98063 & 0.655 & 0.247792 & 23,879,197 \\
+ & Kairos-Percentile-MPC & 0.0800 & 0.97917 & 1.120 & 0.000000 & 0 \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Panel B: L2 Commit-Exact 1-Step IPS (7 Days; Total Sends 5,418,370, Non-Exp. 5,245,896, Mismatch 0, Eligible 52,414, ACKed 52,348)}} \\
+Cohort Window & Model & Mean HT (\%) & Mean SNIPS (\%) & Mean ESS & Min SNIPS (\%) & Max SNIPS (\%) \\
+\midrule
+7-Day Unweighted Mean & MonoTCP-TTP (3a) & 0.7194 & 0.7076 & 753.1 & 0.2798 & 1.1650 \\
+7-Day Unweighted Mean & MonoTCP-TTP (3b) & 0.6837 & 0.6716 & 753.2 & 0.2795 & 1.1617 \\
+7-Day Unweighted Mean & Fugu-21bin-MLP & 0.7765 & 0.7645 & 753.3 & 0.2798 & 1.1617 \\
+7-Day Unweighted Mean & Kairos-Percentile-MPC & 0.6067 & 0.5981 & 756.5 & 0.2788 & 1.1798 \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Panel C: 10-Format Ladder Batch Inference Latency (NVIDIA A100-SXM4-80GB, Synchronized Wall Clock, ms)}} \\
+Scenario & Model & Mean p50 & Mean p95 & Min p95 & Max p95 & Gate ($<2.0$\,ms) \\
+\midrule
+R1 & MonoTCP-TTP (3a) & 1.041 & 1.072 & 1.032 & 1.109 & PASS \\
+ & MonoTCP-TTP (3b) & 1.008 & 1.037 & 1.010 & 1.070 & PASS \\
+ & AAR-Style Conditional Flow & 1.164 & 1.199 & 1.180 & 1.238 & PASS \\
+ & DeepLattice-BiMono-CDF & 1.225 & 1.256 & 1.232 & 1.315 & PASS \\
+\midrule
+R3-full/2025 & MonoTCP-TTP (3a) & 1.044 & 1.096 & 1.068 & 1.134 & PASS \\
+ & MonoTCP-TTP (3b) & 1.009 & 1.045 & 1.027 & 1.079 & PASS \\
+ & AAR-Style Conditional Flow & 1.180 & 1.244 & 1.202 & 1.338 & PASS \\
+ & DeepLattice-BiMono-CDF & 1.228 & 1.266 & 1.250 & 1.298 & PASS \\
+\midrule
+R3-full/2026 & MonoTCP-TTP (3a) & 1.033 & 1.080 & 1.062 & 1.112 & PASS \\
+ & MonoTCP-TTP (3b) & 1.001 & 1.036 & 1.013 & 1.063 & PASS \\
+ & AAR-Style Conditional Flow & 1.176 & 1.223 & 1.189 & 1.253 & PASS \\
+ & DeepLattice-BiMono-CDF & 1.221 & 1.272 & 1.246 & 1.303 & PASS \\
+\bottomrule
+\end{tabular}}
+\end{table}

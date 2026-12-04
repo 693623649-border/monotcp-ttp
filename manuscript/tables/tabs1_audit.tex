@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering
+\caption{Complete 53-day \texttt{gs://puffer-data-release} corpus audit grouped by era and blind-test track, documenting matched ACK counts, un-acked proportions, slow-path ($<750$\,KB/s) counts, \texttt{video\_ts} resets, and empirical violation rates of $\tau < \mathrm{min\_rtt}$ versus $\tau < \mathrm{min\_rtt} + s/\mathrm{delivery\_rate}$.}
+\label{tab:supp_audit}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Era / Track & Days & Total Sends & Matched ACK & Un-acked (\%) & Slow-Path ACK & $<\mathrm{min\_rtt}$ (\%) & $<$Rate Floor (\%) \\
+\midrule
+Era 2019 & 14 & 6,722,165 & 6,694,049 & 0.4183\% & 1,251,753 & 6 (0.000090\%) & 36.44\% \\
+Era 2024 & 12 & 108,057,699 & 107,904,531 & 0.1417\% & 12,078,765 & 39 (0.000036\%) & 39.17\% \\
+Era 2025 & 20 & 108,954,591 & 108,785,670 & 0.1550\% & 11,163,030 & 38 (0.000035\%) & 37.82\% \\
+Era 2026 & 7 & 42,929,996 & 42,861,692 & 0.1591\% & 4,527,603 & 63 (0.000147\%) & 37.64\% \\
+\midrule
+\textbf{All 53 Days} & \textbf{53} & \textbf{266,664,451} & \textbf{266,245,942} & \textbf{0.1569\%} & \textbf{29,021,151} & \textbf{146 (0.000055\%)} & \textbf{38.30\%} \\
+\bottomrule
+\end{tabular}}
+\end{table}

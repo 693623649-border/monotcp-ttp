@@ -1,0 +1,115 @@
+{
+  "paper": "论文4 · MonoTCP-TTP v2",
+  "wandb_project": "paper4-monotcp-ttp",
+  "wandb_entity": "693623649-",
+  "split_version": "paper4_puffer_split_lock_v2.1_option_a",
+  "primary_dataset": {
+    "name": "Stanford Puffer RCT Logs",
+    "gcs_bucket": "gs://puffer-data-release",
+    "https_base": "https://storage.googleapis.com/puffer-data-release",
+    "public_terms": "Public Stanford Puffer research replication dataset; repository metadata license=None disclosed honestly in Data Availability without unauthorized redistribution.",
+    "cloud_storage_policy": "Stream/cache strictly on Google Colab + GCS Bucket in Stage 3; ZERO GB downloads on Mac",
+    "daily_boundary": "11:00 UTC to next-day 11:00 UTC per day folder (<YYYY-MM-DD>T11_<YYYY-MM-(D+1)>T11)",
+    "match_key": ["session_id", "index", "expt_id", "channel", "video_ts"],
+    "channel_switch_and_video_ts_reset_rule": "A single TCP connection sharing session_id increments index across channel switches and resets video_ts. Cohort splitting is strictly by session_id; ACK matching requires all 5 tuple keys with tau = (ack_time_ns - sent_time_ns) / 1e9 > 0 (preferring nearest positive match within next-day day_boundary spillover window).",
+    "unacked_accounting": "Un-acked packets (~0.25%-0.38% measured on 2019-03-01 and 2026-01-01) are logged explicitly in Data/Denominator Audit per regime/date; NEVER framed as survival right-censoring; primary estimand is conditional chunk transmission duration among app-ACKed selections."
+  },
+  "schemas": {
+    "full_schema_2024_2026": [
+      "min_rtt",
+      "rtt",
+      "rtt_minus_min_rtt",
+      "cwnd",
+      "in_flight",
+      "delivery_rate",
+      "buffer",
+      "cum_rebuf",
+      "size",
+      "lagged_tau_1",
+      "lagged_size_1",
+      "lagged_size_over_dr",
+      "lagged_size_over_cwnd",
+      "lagged_valid"
+    ],
+    "shared_cross_era_schema_2019_2026": [
+      "min_rtt",
+      "rtt",
+      "rtt_minus_min_rtt",
+      "cwnd",
+      "in_flight",
+      "delivery_rate",
+      "size",
+      "lagged_tau_1",
+      "lagged_size_1",
+      "lagged_size_over_dr",
+      "lagged_size_over_cwnd",
+      "lagged_valid"
+    ],
+    "lagged_ratio_units_and_zero_guards": "Pre-blind Option A amendment (2026-12-01, zero blind evaluations viewed; all 53 locked Puffer dates and all 5 public CSV tables verified to lack snd_mss): compute lagged_size_over_dr = lagged_size_1 / max(delivery_rate, 1e-6) and lagged_size_over_cwnd = lagged_size_1 / max(cwnd, 1e-6) in units of bytes/segment (cwnd in TCP segments; actual path MSS and byte-level cwnd occupancy remain unobserved). Because models.py context_scale(h) applies nonlinear sign(h)*log1p(|h|), Option A (bytes/segment) is NOT numerically equivalent to fixed 1460-byte scaling; both CausalFeatures.transform and L3 closed-loop replay_day use the identical lagged_size_1 / max(cwnd, 1e-6) formula.",
+    "lagged_causal_availability_guard": "Within (session_id, channel), extract lagged_tau_1 and lagged_size_1 from the immediately preceding sent chunk iff ack_time_ns(prev) <= sent_time_ns(curr) and tau_prev > 0; otherwise (cold start, un-acked previous chunk, or video_ts channel reset) set lagged_valid = 0 and zero-impute lagged_tau_1, lagged_size_1, lagged_size_over_dr, lagged_size_over_cwnd.",
+    "context_invariance_rule": "Decision-time context h (including lagged_size_1, lagged_size_over_dr, lagged_size_over_cwnd, and lagged_valid) strictly excludes candidate-specific descriptors such as candidate ssim_index (downstream MPC quality utility only); candidate chunk size s enters SOLELY via normalized scalar s_tilde = log(1 + s/s_0) into the weak non-convex s-monotone branches (3a)/(3b) matching Theorem 1.",
+    "physical_bound_discipline": "L(h) = max(0, min_rtt_sec) is the calibrated additive floor; lagged_size_over_dr and lagged_size_over_cwnd are strictly continuous non-hard-bounded context features."
+  },
+  "evaluation_axes_and_day_blocks": {
+    "all_cohort_disjointness_rule": "Deterministic first-seen cohort assignment across all (train, val, blind_test, ips_eval) partitions ensuring zero pairwise session_id overlap across any two partitions or regimes.",
+    "regime_1_cross_abr_2025_2026": {
+      "description": "Zero-simulation factual transfer across unseen ABR arms under fixed session_id & full-day (11:00 UTC) isolation",
+      "train_days": ["2025-06-01", "2025-06-02", "2025-06-03", "2025-06-04", "2025-06-05", "2025-06-06", "2025-06-07"],
+      "val_days": ["2025-06-08", "2025-06-09"],
+      "congestion_control_filter": "bbr",
+      "train_val_abrs": ["puffer_ttp_20190202", "fugu_variant_cl3", "fugu_variant_cl4", "maguro"],
+      "blind_test_days": ["2025-06-10", "2025-06-11", "2025-06-12", "2025-06-13", "2025-06-14", "2025-06-15", "2025-06-16"],
+      "unseen_blind_test_abrs": ["linear_bba", "bola_causalsim", "unagi"],
+      "session_overlap_allowed": false
+    },
+    "regime_2_cross_cc_2019": {
+      "description": "Bidirectional BBR <-> CUBIC cross-congestion-control factual transfer using shared 2019 pre-send schema (no buffer/cum_rebuf)",
+      "train_days": ["2019-03-01", "2019-03-02", "2019-03-03", "2019-03-04", "2019-03-05", "2019-03-06", "2019-03-07"],
+      "val_days": ["2019-03-08", "2019-03-09"],
+      "blind_test_days": ["2019-03-10", "2019-03-11", "2019-03-12", "2019-03-13", "2019-03-14"],
+      "directions": ["bbr->cubic", "cubic->bbr"],
+      "paired_abrs": ["linear_bba", "mpc", "pensieve", "puffer_ttp_cl", "robust_mpc"],
+      "session_overlap_allowed": false
+    },
+    "regime_3_cross_year_2024_to_2025_2026_and_2019_to_2026": {
+      "description": "Cross-year temporal extrapolation (full schema 2024-11 -> 2025-06 & 2026-01; shared-feature schema 2019-03 -> 2026-01)",
+      "train_days_full": ["2024-11-01", "2024-11-02", "2024-11-03", "2024-11-04", "2024-11-05", "2024-11-06", "2024-11-07"],
+      "val_days_full": ["2024-11-08", "2024-11-09"],
+      "train_days_shared": ["2019-03-01", "2019-03-02", "2019-03-03", "2019-03-04", "2019-03-05", "2019-03-06", "2019-03-07"],
+      "val_days_shared": ["2019-03-08", "2019-03-09"],
+      "congestion_control_filter_2024_to_25_26": "bbr (non-IPS days only)",
+      "congestion_control_filter_2019_to_26": "bbr primary (bbr+cubic robustness track)",
+      "blind_test_days_2025": ["2025-06-10", "2025-06-11", "2025-06-12", "2025-06-13", "2025-06-14"],
+      "blind_test_days_2026": ["2026-01-01", "2026-01-02", "2026-01-03", "2026-01-04", "2026-01-05", "2026-01-06", "2026-01-07"],
+      "session_overlap_allowed": false
+    },
+    "regime_4_slow_path_stratification": {
+      "description": "Strictly labeled slow-path stratification (pre-send delivery_rate < 750,000 B/s = 6 Mbps) within held-out blind days",
+      "threshold_bytes_per_sec": 750000,
+      "role": "stratification_not_orthogonal_intervention"
+    }
+  },
+  "ips_and_emulated_separation": {
+    "layer_2_commit_exact_1step_ips": {
+      "arm": "epsilon_greedy_bba (bbr, epsilon=0.01 uniform over 10 formats seeded by ts)",
+      "source_verification": "arashne/epsilon-greedy-bba (epsilon_greedy_bba_env.py L14-43) + expt_settings lookup per day",
+      "days": ["2024-11-10", "2024-11-11", "2024-11-12", "2025-06-17", "2025-06-18", "2025-06-19", "2025-06-20"],
+      "checkpoint_pairing": {
+        "2024-11-10_to_12": "R3_2024_11_full_schema_non_ips_checkpoint",
+        "2025-06-17_to_20": "R1_2025_06_full_schema_non_ips_checkpoint"
+      },
+      "session_overlap_allowed_with_train_val": false,
+      "valid_identification_subset": "Log propensity exact single-action weights (p >= 0.001 over all 10 candidate formats) without missing ladder sizes (video_size_<day>.csv), never conflating single-action IPS positivity with pairwise ladder set E_{i,j}."
+    },
+    "layer_3_emulated_closed_loop_mpc": {
+      "description": "Strictly separated labeled closed-loop trace-driven MPC replay over actual video_size_YYYY-MM-DD and ssim_YYYY-MM-DD ladders with explicit risk gate P_theta(tau > b | h, s) <= alpha_stall and deterministic smallest-byte fallback."
+    }
+  },
+  "retired_datasets": [
+    {
+      "name": "YouTube_Android_QUIC (Zenodo 14724247)",
+      "status": "RETIRED_GATE_1C",
+      "reason": "Empirical 4 MiB streaming Range verification + Scientific Data Table 3 confirmed encrypted UDP/443 tcpdump + ~1 Hz stats lack TCP_INFO and per-video-chunk app-ACK ground truth."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\centering
+\caption{Isolated structural ablation study (5-seed means) comparing \texttt{MonoTCP-TTP (3a)} against all four pre-registered ablations across all 12 regimes. For \texttt{No-MinRTT-Floor} we report \texttt{min\_rtt} floor violation \%, and for \texttt{No-Size-FSD} we report FSD inversion \% (reaching 0.44\%--1.47\% specifically on \texttt{R3-full} cross-year tracks and their slow-path slices).}
+\label{tab:ablations}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccccrr@{}}
+\toprule
+Regime & \texttt{3a} CRPS & No-Floor CRPS & Convex-ReLU & No-Size-FSD & Uncoupled & No-Floor Viol. & No-FSD Inv. \\
+\midrule
+R2-bbr$\to$cubic & 0.13703 & 0.13585 & 0.13923 & 0.13732 & 0.24439 & 0.26\% & 0.0000\% \\
+R2-cubic$\to$bbr & 0.11553 & 0.11663 & 0.12416 & 0.12793 & 0.21709 & 1.80\% & 0.0000\% \\
+R1 & 0.05230 & 0.05239 & 0.05419 & 0.05216 & 0.26495 & 1.33\% & 0.0044\% \\
+R4/R1 & 0.17074 & 0.17167 & 0.18130 & 0.17100 & 0.37339 & 0.78\% & 0.0058\% \\
+R3-full/2025 & 0.05288 & 0.05297 & 0.05452 & 0.05261 & 0.28427 & 1.61\% & 0.4378\% \\
+R4/R3-full/2025 & 0.17132 & 0.17118 & 0.17668 & 0.17047 & 0.37755 & 0.88\% & 1.2092\% \\
+R3-full/2026 & 0.05063 & 0.05087 & 0.05328 & 0.05058 & 0.28211 & 1.43\% & 0.6157\% \\
+R4/R3-full/2026 & 0.14472 & 0.14476 & 0.15827 & 0.14483 & 0.35089 & 1.59\% & 1.4682\% \\
+R3-shared & 0.05850 & 0.05971 & 0.06031 & 0.05777 & 0.17719 & 7.27\% & 0.0000\% \\
+R4/R3-shared & 0.17195 & 0.17769 & 0.17687 & 0.16734 & 0.28383 & 9.25\% & 0.0000\% \\
+R3-shared-sensitivity & 0.06036 & 0.06200 & 0.06111 & 0.06033 & 0.20792 & 12.88\% & 0.0000\% \\
+R4/R3-shared-sensitivity & 0.17110 & 0.17648 & 0.18272 & 0.17137 & 0.31164 & 12.43\% & 0.0000\% \\
+\bottomrule
+\end{tabular}}
+\end{table}

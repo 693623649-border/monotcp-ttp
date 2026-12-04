@@ -1,0 +1,39 @@
+{
+  "paper": "论文4 · MonoTCP-TTP v2",
+  "registered_at": "2026-11-30T03:06:00+08:00",
+  "wandb_project": "paper4-monotcp-ttp",
+  "wandb_entity": "693623649-",
+  "random_seeds": [42, 43, 44, 45, 46],
+  "primary_hypotheses": [
+    "H1 (Zero Inversion & Non-Convex Bi-Monotonicity): Across all 4 session/day-isolated Puffer factual regimes, MonoTCP-TTP enforces 0.00% quantile crossing, 0.00% chunk-size FSD inversion, 0.00% min_rtt floor violation, and beats convex MCQRNN-Convex on slow-start concave regimes.",
+    "H2 (Tail Accuracy, Excess CDF Risk / CRPS & Calibration): MonoTCP-TTP outperforms Fugu-21bin-MLP, T3P-Transformer, T3P-Quantile, AAR-Style Flow, Xatu-TTFB-Style, NQ-Quantile-Only, SCQRNN-Sorted, DeepLattice-BiMono-CDF, PostHoc/Smooth-IDR, and Ladder-Isotonic-Projection on out-of-policy/cross-CC/cross-year CRPS, pairwise excess CRPS (Delta CRPS = Delta D_{CDF,mu}^2), and p90/p95/q99 tail pinball loss on real R1-R4 Puffer benchmarks (while verifying exact conditional-law D_{CDF,mu}^2 and W_2^2 strictly on Table 2's known-law synthetic/semi-synthetic evaluation).",
+    "H3 (Commit-Exact 1-Step IPS & Risk-Gated MPC Safety): On commit-verified epsilon_greedy_bba (bbr, 1-step IPS evaluated across propensity-positive p >= 0.001 10-format decisions, never conflated with pairwise E_{i,j}) and strictly separated emulated MPC replay (choosing largest SSIM within risk-admissible candidate set A_adm(h; b, alpha_stall) = {m in A(h): P_theta(tau > b | h, s_m) <= alpha_stall}, or smallest-byte fallback argmin_{m in A(h)} s_m when A_adm = empty), MonoTCP-TTP eliminates byte-ordered timeout inversions (Bitrate-Safety Paradox = 0% across all eligible strictly byte-ordered pairs {(m_1, m_2): s_{m_1} < s_{m_2}} — and identically along nominal bitrates whenever step-wise byte monotonicity s(r_1) <= ... <= s(r_{M_lad}) holds — omitting equal-byte pairs and reporting N/A iff zero eligible pairs exist across a slice) and improves QoE vs. Fugu/Kairos within real-time latency < 1.0 ms (10-format ladder batch).",
+    "H4 (Pre-Registered Empirical Bounds): With L(h) = max(0, min_rtt(h)) and target ssim_index excluded from pre-decision state h, empirical tau < min_rtt violation stays < 0.05% across all multi-day 2019-2026 Puffer cohorts while tau < min_rtt + s/delivery_rate remains > 20%, confirming calibrated min_rtt safety vs. lagged rate heuristics."
+  ],
+  "primary_metrics": [
+    "CRPS & Pairwise Excess CRPS (Delta CRPS = Delta D_{CDF,mu}^2; overall and slow-path < 750 KB/s stratification)",
+    "Tail Pinball Loss (q90, q95, q99)",
+    "Known-Law Conditional D_{CDF,mu}^2(F, F_z) & W_2^2(nu_g, nu_z) (Table 2 synthetic/semi-synthetic audit only)",
+    "Size-Order FSD Inversion Rate & Quantile Crossing Rate (%)",
+    "Physical min_rtt Floor Violation Rate (%)",
+    "Commit-Exact 1-Step IPS Off-Policy Stall / Timeout Risk",
+    "Separated Emulated MPC Stall Ratio, SSIM, & Bitrate-Safety Paradox Rate (%)",
+    "10-Format Ladder Batch Inference Latency (p50, p95 in ms)"
+  ],
+  "comparators_locked_count": 20,
+  "ablations_locked": [
+    "No-MinRTT-Floor",
+    "Convex-ReLU-Mono",
+    "No-Size-FSD",
+    "Uncoupled-Quantile-Head"
+  ],
+  "statistical_tests_and_go_nogo": {
+    "ci_method": "Session-cluster bootstrap (B=2000) across blind day blocks + 5 seeds",
+    "multiple_comparison": "Holm-Bonferroni across paired Cross-ABR / Cross-CC / Cross-Year / Slow-Path contrasts",
+    "stop_conditions": [
+      "NO-GO if empirical tau < min_rtt violation rate across locked 2019-2026 multi-day audits exceeds 1.0% without hardware/clock-skew root cause.",
+      "NO-GO if 10-format batch inference p95 exceeds 2.0 ms on target GPU / CPU inference loop.",
+      "DIAGNOSTIC PIVOT if non-convex reflected CMNN / spline yields zero CRPS/p95 improvement over Convex-ReLU-Mono across all 4 regimes."
+    ]
+  }
+}
