@@ -35,8 +35,10 @@
 \renewcommand{\headrulewidth}{0.4pt}
 
 \title{\vspace{-1.0cm}\textbf{Physics-Structured Non-Convex Bi-Monotone Distributional Modeling of Chunk Transmission Times in Adaptive Video Streaming}}
-\author{[Author Names and Affiliations to be inserted by authors prior to submission]\\
-\small Prepared for submission to \textit{Computer Networks} (Elsevier; single-anonymized review)}
+\author{Xingqi Wang\\
+\small Key Laboratory of Mathematics and Information Networks\\
+\small (Beijing University of Posts and Telecommunications), Ministry of Education, China\\
+\small Corresponding author: \texttt{dddkazusa@gmail.com} \quad ORCID: \url{https://orcid.org/0009-0009-6620-4333}}
 \date{}
 
 \begin{document}
@@ -297,17 +299,15 @@ Four boundaries limit our current findings: (1) all evaluations are conditioned 
 Guided by a 53-day physical measurement audit of $266.2\text{M}$ application-ACKed Stanford Puffer chunks---which confirmed near-zero violation of kernel \texttt{min\_rtt} ($0.000055\%$) alongside $38.30\%$ failure of naive rate floors---we introduced \texttt{MonoTCP-TTP}, a physics-structured, non-convex weak bi-monotone quantile architecture for ABR chunk transmission-time prediction. Combining a clamped propagation floor, reflected/bounded CMNN size branches (\texttt{3a}) that avoid ReLU convexity collapse, and coupled non-negative quantile bases yields strict finite-difference bi-monotonicity, rigorous fixed-measure projection and transfer bounds, and zero Bitrate-Safety Paradoxes under risk-gated MPC. Across 12 strictly isolated Puffer regimes (5 seeds, 30 checkpoints), \texttt{MonoTCP-TTP (3a)} outperforms 20 pre-registered external baselines in $239/240$ paired CRPS contrasts ($236/240$ Holm-significant in the post-Stage-3-locked $B=10{,}000$, $m=300$ supplementary replay, preserving the pre-registered $B=2{,}000$ $0/300$ record) and $240/240$ paired $q_{95}$ contrasts ($236/240$ Holm-significant; $12/12$ regime means) while achieving strictly zero structural or replay paradoxes and $<1.14$\,ms A100 p95 ladder inference latency.
 
 \section*{Statements and Declarations}
-\noindent\textbf{Authors, Affiliations, and Corresponding Author:} [Real author names, institutional affiliations, and corresponding author email to be filled in by authors prior to single-anonymized submission to \textit{Computer Networks}.]
+\noindent\textbf{CRediT Author Contributions:} \textbf{Xingqi Wang:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data Curation, Writing -- Original Draft, Writing -- Review \& Editing, Visualization, Supervision, Project administration.
 
-\noindent\textbf{CRediT Author Contributions:} [To be completed by authors prior to submission.]
+\noindent\textbf{Funding:} This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
-\noindent\textbf{Funding:} [Funding sources or ``This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors'' to be confirmed by authors prior to submission.]
+\noindent\textbf{Declaration of Competing Interest:} The author declares that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
-\noindent\textbf{Declaration of Competing Interest:} The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper. [To be confirmed by authors prior to submission.]
+\noindent\textbf{Declaration of Generative AI and AI-Assisted Technologies in the Manuscript Preparation Process:} During the preparation of this work, the author conceived and directed all research design, methodology, theoretical framing, and scientific conclusions, and used generative AI tools (Google Gemini and OpenAI Codex) solely as auxiliary execution assistants for language polishing, LaTeX formatting, and software/verification scripting under the author's direct supervision. All empirical measurements, statistical computations, and figures were produced deterministically from the public Stanford Puffer archive (\texttt{gs://puffer-data-release}) via executable Python code. After using these tools/services, the author thoroughly reviewed, verified, and edited all content as needed and takes full responsibility for the content of the published article.
 
-\noindent\textbf{Declaration of Generative AI and AI-Assisted Technologies in the Writing Process:} [To be completed by authors in accordance with Elsevier's Generative AI policy prior to submission.]
-
-\noindent\textbf{Data and Code Availability:} All underlying streaming telemetry is publicly archived by the Stanford Puffer project (\texttt{gs://puffer-data-release}). Source code, split locks, pre-registration protocol, frozen evaluation summaries, table/figure scripts, and the 43-shard SHA-256 verification manifest are archived in the private repository \url{https://github.com/693623649-border/paper4-monotcp-ttp} (read-only access available to editors and reviewers upon request during \textit{Computer Networks} single-anonymized peer review; public archival DOI to be minted upon acceptance). Large raw Puffer archives and trained checkpoints are referenced via SHA-256 checksum manifests.
+\noindent\textbf{Data and Code Availability:} All underlying streaming telemetry is publicly archived by the Stanford Puffer project (\texttt{gs://puffer-data-release}). Source code, split locks, pre-registration protocol, frozen evaluation summaries, table/figure scripts, the 43-shard SHA-256 verification manifest, and the 30-checkpoint manifest are archived in the private repository \url{https://github.com/693623649-border/monotcp-ttp} (read-only access available to editors and reviewers upon request during \textit{Computer Networks} single-anonymized peer review; public archival DOI to be minted upon acceptance). Large raw Puffer archives and trained checkpoints are referenced via SHA-256 checksum manifests.
 
 \FloatBarrier
 \bibliographystyle{plain}
